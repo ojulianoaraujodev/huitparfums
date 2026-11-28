@@ -4,7 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Conheça a coleção de fragrâncias Huit Parfums. Perfumes inspirados em grandes clássicos da perfumaria.">
-<title>Huit Parfums | Sua essência, sua presença</title>
+<title>Huit Parfums | Seu perfume, sua primeira impressão</title>
+<!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9NMB0LWTQM"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-9NMB0LWTQM');
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -239,7 +247,7 @@ h1{font-weight:600}
     </div>
   </div>
 </div>
-<div class="legal">Os perfumes Huit Parfums são fragrâncias próprias, inspiradas nos perfumes citados. Os nomes e marcas mencionados pertencem aos seus respectivos titulares e são usados apenas como referência olfativa. A Huit Parfums não tem vínculo com essas marcas.</div>
+<div class="legal">Os perfumes Huit Parfums são fragrâncias próprias, inspiradas nos perfumes citados. Os nomes e marcas mencionados pertencem aos seus respectivos titulares e são usados apenas como referência olfativa. A Huit Parfums não tem vínculo com essas marcas.<br>Este site usa o Google Analytics para gerar estatísticas anônimas de visitas e melhorar sua experiência.</div>
 <footer><div class="footlogo">HUIT PARFUMS</div><div class="footnote">SEU PERFUME, SUA PRIMEIRA IMPRESSÃO.</div><div class="footnote">© 2026 Huit Parfums</div></footer>
 <script>
 // Se o servidor da foto bloquear acesso externo, mostra uma arte de reserva elegante no lugar do ícone quebrado.
@@ -425,8 +433,12 @@ M.forEach(m=>{D[m.n]=m;});
 const $=id=>document.getElementById(id);
 const modal=$('modal');let lastFocus=null;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let currentKey=null,currentCard=null;
+function track(name,params){try{if(typeof gtag==='function')gtag('event',name,params);}catch(e){}}
 function openModal(card){
   const link=card.querySelector('.ask');const key=link.dataset.product;const d=D[key]||{};
+  currentKey=key;currentCard=card;
+  track('view_item',{item_name:key,item_category:card.dataset.g==='m'?'Masculino':'Feminino',value:priceOf(key),currency:'BRL',em_estoque:isOut(key)?'nao':'sim'});
   $('mImg').src=card.querySelector('.photo img').src;
   $('mImg').alt=card.querySelector('.photo img').alt;
   $('mBrand').textContent='Huit Parfums · Inspirado em';$('mStamp').className='stamp '+stampSide(key);
@@ -461,7 +473,12 @@ cards.forEach(card=>{
 });
 $('mClose').addEventListener('click',closeModal);$('mX').addEventListener('click',closeModal);
 modal.addEventListener('click',e=>{if(e.target===modal)closeModal();});
-$('mWa').addEventListener('click',e=>{if(!waOk)e.preventDefault();});
+$('mWa').addEventListener('click',e=>{
+  if(!waOk){e.preventDefault();return;}
+  if(!currentKey)return;
+  if(isOut(currentKey))track('avisar_quando_chegar',{item_name:currentKey});
+  else track('generate_lead',{item_name:currentKey,value:priceOf(currentKey),currency:'BRL',promocao:PROMO[currentKey]?'sim':'nao'});
+});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))closeModal();});
 </script>
 </body></html>
