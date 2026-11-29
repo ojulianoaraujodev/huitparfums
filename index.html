@@ -145,6 +145,9 @@ h1{font-weight:600}
 
 .product .price{margin-top:auto;margin-bottom:12px}
 .product .price + .ask{margin-top:0}
+.band.prod{background:#9a7444}
+.tab .cnt{display:inline-block;min-width:24px;margin-left:6px;padding:2px 7px;border-radius:20px;background:#b18b5e;color:#fff;font:800 10px/1.5 Montserrat;letter-spacing:0;vertical-align:1px}
+.tab[aria-selected=true] .cnt{background:#e8cf9c;color:#211b18}
 </style>
 </head>
 <body>
@@ -166,8 +169,8 @@ h1{font-weight:600}
   <h2 id="introTitle">Encontre sua fragrância</h2>
   <p id="introText">Uma curadoria de perfumes para diferentes estilos e ocasiões.</p>
   <div class="tabs" role="tablist" aria-label="Linha">
-    <button class="tab" role="tab" data-g="f" id="tabF">Femininos</button>
-    <button class="tab" role="tab" data-g="m" id="tabM">Masculinos</button>
+    <button class="tab" role="tab" data-g="f" id="tabF">Femininos <span class="cnt" id="cntF"></span></button>
+    <button class="tab" role="tab" data-g="m" id="tabM">Masculinos <span class="cnt" id="cntM"></span></button>
   </div>
 </section>
 <main class="catalog">
@@ -229,7 +232,7 @@ h1{font-weight:600}
 </section>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mName" aria-hidden="true">
   <div class="mbox">
-    <div class="mimg" id="mImgBox"><img id="mImg" alt=""><div class="stamp l" id="mStamp">Inspiração</div><div class="band">Sem estoque<small>Em breve de volta</small></div></div>
+    <div class="mimg" id="mImgBox"><img id="mImg" alt=""><div class="stamp l" id="mStamp">Inspiração</div><div class="band" id="mBand">Sem estoque<small>Em breve de volta</small></div></div>
     <div class="mbody">
       <button class="mx" id="mX" aria-label="Fechar">×</button>
       <div class="brand" id="mBrand"></div>
@@ -318,7 +321,7 @@ const search = document.getElementById('search');
 const STOCK={
  // Masculinos
  "Boss in Motion":3,"Invictus Elixir":6,"Born in Roma Uomo":0,"K":5,"Scandal Absolu":4,"Polo Blue Gold Blend":0,"Invictus Absolu":6,
- "Boss Bottled":2,"212 Heroes":5,"Sauvage":0,"Vip Black":1,"Le Male Elixir":8,"212 Men":2,"Eros":1,"L'Eau d'Issey Masc":3,"MySelf":4,
+ "Boss Bottled":2,"212 Heroes":5,"Sauvage":0,"Vip Black":1,"Le Male Elixir":8,"212 Men":0,"Eros":1,"L'Eau d'Issey Masc":3,"MySelf":4,
  "Vibrato":3,"Man in Black":1,"Prada L'Homme":2,"Black XS":3,"Acqua di Giò":2,"Armani Code":1,"Ferrari Black":3,"Pure XS":4,"Acqua di Giò Parfum":1,
  "Stronger With You Absolutely":0,"Bleu de Chanel":0,"Pure Malt":0,"One Million":0,
  // Femininos
@@ -327,6 +330,9 @@ const STOCK={
  "Scandal Le Parfum":0,"212 VIP Rosé I Love NY":0,"La Vie Est Belle":0,"Paradoxe":0,"Her Code":0
 };
 const isOut=k=>STOCK[k]===0;
+// Em falta, mas já em produção (tarja diferente)
+const PRODUCING=new Set(["212 Men"]);
+const bandHTML=k=>PRODUCING.has(k)?'Em produção<small>Disponível em breve</small>':'Sem estoque<small>Em breve de volta</small>';
 // PREÇOS: valor padrão e promoções
 const PRICE=85, ORIGINAL=95;
 const PROMO={"Ferrari Black":75,"Armani Code":75,"Pure XS":75,"Black XS":75,"Boss in Motion":75,"Acqua di Giò Parfum":75,"212 Heroes Fem":75};
@@ -349,7 +355,7 @@ const priceHTML=k=>'<s>'+brl(ORIGINAL)+'</s><strong>'+brl(priceOf(k))+'</strong>
   const k=card.querySelector('.ask').dataset.product;
   if(!isOut(k))return;
   card.classList.add('out');
-  const band=document.createElement('div');band.className='band';band.innerHTML='Sem estoque<small>Em breve de volta</small>';
+  const band=document.createElement('div');band.className='band';band.innerHTML=bandHTML(k);if(PRODUCING.has(k))band.classList.add('prod');
   card.querySelector('.photo').appendChild(band);
   grid.insertBefore(card,emptyEl); // esgotados vão para o fim da lista
 });
@@ -390,12 +396,15 @@ function update(){
   });
   emptyEl.style.display = count ? 'none' : 'block';
 }
+// Contador de fragrâncias por gênero (inclui as em falta)
+const COUNT={f:cards.filter(c=>c.dataset.g==='f').length,m:cards.filter(c=>c.dataset.g==='m').length};
+document.getElementById('cntF').textContent=COUNT.f;document.getElementById('cntM').textContent=COUNT.m;
 function setGender(g,scroll){
   gender=g;active='todos';
   document.getElementById('tabF').setAttribute('aria-selected',g==='f');
   document.getElementById('tabM').setAttribute('aria-selected',g==='m');
   document.getElementById('introTitle').textContent=INTRO[g][0];
-  document.getElementById('introText').textContent=INTRO[g][1];
+  document.getElementById('introText').textContent=COUNT[g]+' fragrâncias · '+INTRO[g][1];
   renderFilters();update();
   if(scroll)document.getElementById('colecao').scrollIntoView({behavior:'smooth'});
 }
@@ -457,7 +466,7 @@ function openModal(card){
     ['Volume','Eau de Parfum · 50ml']
   ].map(f=>'<div class="fact"><span>'+f[0]+'</span><strong>'+f[1]+'</strong></div>').join('');
   const wa=$('mWa');const out=isOut(key);
-  $('mImgBox').classList.toggle('out',out);
+  $('mImgBox').classList.toggle('out',out);$('mBand').innerHTML=bandHTML(key);$('mBand').classList.toggle('prod',PRODUCING.has(key));
   $('mPrice').innerHTML=out?'':priceHTML(key);
   const msg=encodeURIComponent(out?'Olá! Quero ser avisado(a) quando o perfume Huit Parfums inspirado em '+key+' voltar ao estoque.':'Olá! Tenho interesse no perfume Huit Parfums inspirado em '+key+' ('+brl(priceOf(key))+(PROMO[key]?', promoção':'')+'). Pode me passar mais informações?');
   if(waOk){wa.href='https://wa.me/'+WHATSAPP_NUMBER+'?text='+msg;wa.target='_blank';wa.rel='noopener';wa.classList.remove('off');wa.textContent=out?'Avisar quando chegar':'Pedir pelo WhatsApp';}
