@@ -51,7 +51,8 @@ var LOJA_LINKS={
  "Baccarat 540 Extrait":"huit-parfums-insp-baccarat-rouge-540-extrait-de-parfum-50ml",
  "Invictus Elixir":"huit-parfums-insp-invictus-elixir-50ml",
  "Scandal Absolu":"huit-parfums-insp-scandal-absolu-50ml",
- "Amo Ferragamo":"huit-parfums-insp-amo-ferragamo-50ml"
+ "Amo Ferragamo":"huit-parfums-insp-amo-ferragamo-50ml",
+ "L'Eau d'Issey Fem":"huit-parfums-insp-leau-dissey-fem-50ml"
 };
 
 // ---- gerado automaticamente por tools/gerar_paginas.py (não editar abaixo) ----
