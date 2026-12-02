@@ -56,3 +56,5 @@ a:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
 @media(max-width:760px){.pgrid{grid-template-columns:1fr;gap:26px}.pimg{aspect-ratio:1/1}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}
 header{height:64px;padding:0 5%}.logo{font-size:21px;letter-spacing:3px}nav{gap:12px}nav a{font-size:9.5px;letter-spacing:1px}.ci strong{font-size:20px}}
 @media(max-width:400px){.logo{font-size:18px}.facts{grid-template-columns:1fr}}
+.logo img{height:56px;width:auto;display:block}.footlogo img{height:66px;width:auto;display:block}
+@media(max-width:760px){.logo img{height:44px}}@media(max-width:400px){.logo img{height:38px}}

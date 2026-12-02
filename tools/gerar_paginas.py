@@ -218,11 +218,11 @@ CSS_LINK = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link re
 GA = ('<script async src="https://www.googletagmanager.com/gtag/js?id=G-9NMB0LWTQM"></script>'
       "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-9NMB0LWTQM');</script>")
 HEADER = ('<div class="promo-bar">Eau de Parfum 50ml · Peça pelo WhatsApp</div>'
-          '<header><a class="logo" href="/">HUIT <span>PARFUMS</span></a>'
+          '<header><a class="logo" href="/" aria-label="Huit Parfums, página inicial"><img src=\"/img/logo-huit.png\" alt=\"Huit Parfums\" width=\"400\" height=\"232\"></a>'
           '<nav><a href="/perfumes-inspirados-femininos/">Femininos</a><a href="/perfumes-inspirados-masculinos/">Masculinos</a></nav></header>')
 LEGAL = ('<div class="legal">Os perfumes Huit Parfums são fragrâncias próprias, inspiradas nos perfumes citados. Os nomes e marcas mencionados '
          'pertencem aos seus respectivos titulares e são usados apenas como referência olfativa. A Huit Parfums não tem vínculo com essas marcas.</div>'
-         '<footer><a class="footlogo" href="/">HUIT PARFUMS</a><div class="footnote">SEU PERFUME, SUA PRIMEIRA IMPRESSÃO.</div>'
+         '<footer><a class="footlogo" href="/" aria-label="Huit Parfums, página inicial"><img src=\"/img/logo-huit.png\" alt=\"Huit Parfums\" loading=\"lazy\" width=\"400\" height=\"232\"></a><div class="footnote">SEU PERFUME, SUA PRIMEIRA IMPRESSÃO.</div>'
          '<div class="footnote">© 2026 Huit Parfums</div></footer>')
 GEN = {"f": ("Feminino", "Femininos", "/perfumes-inspirados-femininos/"),
        "m": ("Masculino", "Masculinos", "/perfumes-inspirados-masculinos/")}
