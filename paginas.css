@@ -58,3 +58,6 @@ header{height:64px;padding:0 5%}.logo{font-size:21px;letter-spacing:3px}nav{gap:
 @media(max-width:400px){.logo{font-size:18px}.facts{grid-template-columns:1fr}}
 .logo img{height:56px;width:auto;display:block}.footlogo img{height:66px;width:auto;display:block}
 @media(max-width:760px){.logo img{height:44px}}@media(max-width:400px){.logo img{height:38px}}
+
+.loja{display:flex;align-items:center;justify-content:center;min-height:52px;margin-top:10px;background:#b18b5e;color:#fff;text-decoration:none;font:700 11px Montserrat;letter-spacing:1.8px;text-transform:uppercase}.loja:hover{background:#9a7444}.loja[hidden]{display:none}
+nav a.navloja{background:#211b18;color:#e8cf9c;padding:8px 12px}nav a.navloja:hover{background:#b18b5e;color:#fff}

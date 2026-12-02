@@ -219,7 +219,7 @@ GA = ('<script async src="https://www.googletagmanager.com/gtag/js?id=G-9NMB0LWT
       "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-9NMB0LWTQM');</script>")
 HEADER = ('<div class="promo-bar">Eau de Parfum 50ml · Peça pelo WhatsApp</div>'
           '<header><a class="logo" href="/" aria-label="Huit Parfums, página inicial"><img src=\"/img/logo-huit.png\" alt=\"Huit Parfums\" width=\"400\" height=\"232\"></a>'
-          '<nav><a href="/perfumes-inspirados-femininos/">Femininos</a><a href="/perfumes-inspirados-masculinos/">Masculinos</a></nav></header>')
+          '<nav><a href="/perfumes-inspirados-femininos/">Femininos</a><a href="/perfumes-inspirados-masculinos/">Masculinos</a><a class="navloja" href="https://www.lojahuitparfums.shop/" target="_blank" rel="noopener">Loja online</a></nav></header>')
 LEGAL = ('<div class="legal">Os perfumes Huit Parfums são fragrâncias próprias, inspiradas nos perfumes citados. Os nomes e marcas mencionados '
          'pertencem aos seus respectivos titulares e são usados apenas como referência olfativa. A Huit Parfums não tem vínculo com essas marcas.</div>'
          '<footer><a class="footlogo" href="/" aria-label="Huit Parfums, página inicial"><img src=\"/img/logo-huit.png\" alt=\"Huit Parfums\" loading=\"lazy\" width=\"400\" height=\"232\"></a><div class="footnote">SEU PERFUME, SUA PRIMEIRA IMPRESSÃO.</div>'
@@ -284,7 +284,8 @@ for p in prods:
             '<h2 class="mh">Pirâmide olfativa</h2>'
             '<ul class="pyr"><li><b>Saída</b><span>%s</span></li><li><b>Coração</b><span>%s</span></li><li><b>Fundo</b><span>%s</span></li></ul>'
             '<div class="facts">%s</div>'
-            '<a class="wa" id="pWa" href="https://wa.me/555191128040?text=%s" target="_blank" rel="noopener">Pedir pelo WhatsApp</a>'
+            '<a class="wa" id="pWa" href="https://wa.me/555191128040?text=%s" target="_blank" rel="noopener">Consultar valor no WhatsApp</a>'
+            '<a class="loja" id="pLoja" href="https://www.lojahuitparfums.shop/" target="_blank" rel="noopener" hidden>Comprar no site</a>'
             '<p class="note">As notas acima são as do perfume original, usadas como referência para a fragrância Huit Parfums.</p>'
             '</div></article>'
             '<section class="rel"><h2>Você também pode gostar</h2><div class="cards">%s</div>'
@@ -295,7 +296,7 @@ for p in prods:
             ) % (img_of(p), esc(p["nome"]), esc(p["brand"]), esc(p["nome"]), esc(p["brand"]), gen,
                  esc(p["d"] or ""), esc(p["t"] or "—"), esc(p["c"] or "—"), esc(p["b"] or "—"),
                  "".join('<div class="fact"><span>%s</span><strong>%s</strong></div>' % (a, esc(b)) for a, b in facts),
-                 __import__("urllib.parse").parse.quote("Olá! Tenho interesse no perfume Huit Parfums inspirado em %s. Pode me passar mais informações?" % p["key"]),
+                 __import__("urllib.parse").parse.quote("Olá! Gostaria de consultar o valor do perfume Huit Parfums inspirado em %s." % p["key"]),
                  "".join(card(q) for q in rel), gurl, gens.lower(),
                  *[json.dumps(v, ensure_ascii=False).replace("<", "\\u003c") for v in
                    (p["key"], p["nome"], p["brand"], gen, p["d"] or "", SITE + img_of(p), SITE + p["url"])])
