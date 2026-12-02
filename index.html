@@ -154,6 +154,9 @@ h1{font-weight:600}
 
 .product .price{margin-top:auto;margin-bottom:12px}
 .product .price + .ask{margin-top:0}
+.consult{display:block;text-align:center;margin:0 0 8px;padding:11px 8px;border:1px solid #b18b5e;color:#7a5a32;text-decoration:none;font:700 9px Montserrat;letter-spacing:1.4px;text-transform:uppercase}.consult:hover{background:#b18b5e;color:#fff}.product .consult + .ask{margin-top:0}
+.mloja{background:#b18b5e;color:#fff;border-color:#b18b5e!important}.mloja:hover{background:#9a7444}.mloja[hidden]{display:none!important}
+nav a.navloja{background:#211b18;color:#e8cf9c;padding:8px 12px}nav a.navloja:hover{background:#b18b5e;color:#fff}
 .band.prod{background:#9a7444}
 .tab .cnt{display:inline-block;min-width:24px;margin-left:6px;padding:2px 7px;border-radius:20px;background:#b18b5e;color:#fff;font:800 10px/1.5 Montserrat;letter-spacing:0;vertical-align:1px}
 .tab[aria-selected=true] .cnt{background:#e8cf9c;color:#211b18}
@@ -168,7 +171,7 @@ h1{font-weight:600}
 <div class="promo-bar">Últimas unidades: de R$ 95 por <b>R$ 85</b> · Promoção selecionada a <b>R$ 75</b></div>
 <header>
   <a class="logo" href="/" aria-label="Huit Parfums, página inicial"><img src="/img/logo-huit.png" alt="Huit Parfums" width="400" height="232"></a>
-  <nav><a href="#femininos">Femininos</a><a href="#masculinos">Masculinos</a><a href="#sobre">Nossa essência</a></nav>
+  <nav><a href="#femininos">Femininos</a><a href="#masculinos">Masculinos</a><a href="#sobre">Nossa essência</a><a class="navloja" href="https://www.lojahuitparfums.shop/" target="_blank" rel="noopener">Loja online</a></nav>
 </header>
 <section class="hero">
   <div class="hero-inner">
@@ -259,7 +262,8 @@ h1{font-weight:600}
       <div class="mprice" id="mPrice"></div>
       <div class="mact">
         <button class="mclose" id="mClose" type="button">Fechar</button>
-        <a class="mwa" id="mWa" href="#">Pedir pelo WhatsApp</a>
+        <a class="mwa" id="mWa" href="#">Consultar valor no WhatsApp</a>
+        <a class="mloja" id="mLoja" href="https://www.lojahuitparfums.shop/" target="_blank" rel="noopener" hidden>Comprar no site</a>
         <a class="mpage" id="mPage" href="/">Ver página do perfume</a>
       </div>
     </div>
@@ -332,7 +336,7 @@ M.forEach(m=>{
   a.innerHTML='<div class="photo"><img loading="lazy" alt=""></div><div class="info"><div class="brand"></div><div class="name"></div><div class="type"></div><a class="ask" href="#">Ver detalhes</a></div>';
   const img=a.querySelector('img');img.src=IMGS[m.n]||PH;img.alt='Huit Parfums inspirado em '+m.n;
   a.querySelector('.brand').textContent=m.br;a.querySelector('.name').textContent=m.n;a.querySelector('.type').textContent=m.ty;
-  a.querySelector('.ask').dataset.product=m.n;if(window.SLUGS&&SLUGS[m.n])a.querySelector('.ask').href='/perfumes/'+SLUGS[m.n]+'/';if(window.SLUGS&&SLUGS[m.n])a.querySelector('.ask').href='/perfumes/'+SLUGS[m.n]+'/';if(window.SLUGS&&SLUGS[m.n])a.querySelector('.ask').href='/perfumes/'+SLUGS[m.n]+'/';if(window.SLUGS&&SLUGS[m.n])a.querySelector('.ask').href='/perfumes/'+SLUGS[m.n]+'/';if(window.SLUGS&&SLUGS[m.n])a.querySelector('.ask').href='/perfumes/'+SLUGS[m.n]+'/';if(window.SLUGS&&SLUGS[m.n])a.querySelector('.ask').href='/perfumes/'+SLUGS[m.n]+'/';if(window.SLUGS&&SLUGS[m.n])a.querySelector('.ask').href='/perfumes/'+SLUGS[m.n]+'/';if(window.SLUGS&&SLUGS[m.n])a.querySelector('.ask').href='/perfumes/'+SLUGS[m.n]+'/';
+  a.querySelector('.ask').dataset.product=m.n;if(window.SLUGS&&SLUGS[m.n])a.querySelector('.ask').href='/perfumes/'+SLUGS[m.n]+'/';if(window.SLUGS&&SLUGS[m.n])a.querySelector('.ask').href='/perfumes/'+SLUGS[m.n]+'/';if(window.SLUGS&&SLUGS[m.n])a.querySelector('.ask').href='/perfumes/'+SLUGS[m.n]+'/';if(window.SLUGS&&SLUGS[m.n])a.querySelector('.ask').href='/perfumes/'+SLUGS[m.n]+'/';if(window.SLUGS&&SLUGS[m.n])a.querySelector('.ask').href='/perfumes/'+SLUGS[m.n]+'/';if(window.SLUGS&&SLUGS[m.n])a.querySelector('.ask').href='/perfumes/'+SLUGS[m.n]+'/';if(window.SLUGS&&SLUGS[m.n])a.querySelector('.ask').href='/perfumes/'+SLUGS[m.n]+'/';if(window.SLUGS&&SLUGS[m.n])a.querySelector('.ask').href='/perfumes/'+SLUGS[m.n]+'/';if(window.SLUGS&&SLUGS[m.n])a.querySelector('.ask').href='/perfumes/'+SLUGS[m.n]+'/';
   grid.insertBefore(a,emptyEl);
 });
 const search = document.getElementById('search');
@@ -342,12 +346,18 @@ const bandHTML=k=>PRODUCING.has(k)?'Em produção<small>Disponível em breve</sm
 const priceOf=k=>PROMO[k]||PRICE;
 const brl=v=>'R$ '+v.toFixed(2).replace('.',',');
 const qtyText=k=>{const q=STOCK[k];return q>0?'('+q+' em estoque)':'';};
-const priceHTML=k=>'<s>'+brl(ORIGINAL)+'</s><strong>'+brl(priceOf(k))+'</strong><span class="qty">'+qtyText(k)+'</span>'+(PROMO[k]?'<span class="off">Promoção</span>':'');
+const priceHTML=k=>'<s>'+brl(ORIGINAL)+'</s><span class="qty">'+qtyText(k)+'</span>';
+const waMsg=k=>'Olá! Gostaria de consultar o valor do perfume Huit Parfums inspirado em '+k+'.';
+const lojaURL=k=>(window.LOJA_LINKS&&LOJA_LINKS[k])?LOJA+LOJA_LINKS[k]:null;
 [...document.querySelectorAll('.product')].forEach(card=>{
   const k=card.querySelector('.ask').dataset.product;
   if(isOut(k))return;
   const pr=document.createElement('div');pr.className='price';pr.innerHTML=priceHTML(k);
   card.querySelector('.type').after(pr);
+  const cw=document.createElement('a');cw.className='consult';cw.target='_blank';cw.rel='noopener';cw.textContent='Consultar valor no WhatsApp';
+  cw.href='https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(waMsg(k));
+  cw.addEventListener('click',()=>track('generate_lead',{item_name:k,origem:'card'}));
+  pr.after(cw);
   if(PROMO[k]){
     card.dataset.tags+=' promo';
     const bd=document.createElement('div');bd.className='pbadge';bd.textContent='Promoção';
@@ -472,8 +482,9 @@ function openModal(card){
   const wa=$('mWa');const out=isOut(key);
   $('mImgBox').classList.toggle('out',out);$('mBand').innerHTML=bandHTML(key);$('mBand').classList.toggle('prod',PRODUCING.has(key));
   $('mPrice').innerHTML=out?'':priceHTML(key);
-  const msg=encodeURIComponent(out?'Olá! Quero ser avisado(a) quando o perfume Huit Parfums inspirado em '+key+' voltar ao estoque.':'Olá! Tenho interesse no perfume Huit Parfums inspirado em '+key+' ('+brl(priceOf(key))+(PROMO[key]?', promoção':'')+'). Pode me passar mais informações?');
-  if(waOk){wa.href='https://wa.me/'+WHATSAPP_NUMBER+'?text='+msg;wa.target='_blank';wa.rel='noopener';wa.classList.remove('off');wa.textContent=out?'Avisar quando chegar':'Pedir pelo WhatsApp';}
+  const msg=encodeURIComponent(out?'Olá! Quero ser avisado(a) quando o perfume Huit Parfums inspirado em '+key+' voltar ao estoque.':waMsg(key));
+  const lj=$('mLoja'),lu=out?null:lojaURL(key);lj.hidden=!lu;if(lu)lj.href=lu;
+  if(waOk){wa.href='https://wa.me/'+WHATSAPP_NUMBER+'?text='+msg;wa.target='_blank';wa.rel='noopener';wa.classList.remove('off');wa.textContent=out?'Avisar quando chegar':'Consultar valor no WhatsApp';}
   else{wa.href='#';wa.removeAttribute('target');wa.classList.add('off');wa.textContent='WhatsApp em breve';}
   if(window.SLUGS&&SLUGS[key])$('mPage').href='/perfumes/'+SLUGS[key]+'/';
   lastFocus=document.activeElement;
@@ -485,6 +496,7 @@ cards.forEach(card=>{
   card.querySelector('.ask').addEventListener('click',e=>{e.preventDefault();openModal(card);});
   card.querySelector('.photo').addEventListener('click',()=>openModal(card));
 });
+$('mLoja').addEventListener('click',()=>track('ir_para_loja',{item_name:currentKey,origem:'modal'}));
 $('mClose').addEventListener('click',closeModal);$('mX').addEventListener('click',closeModal);
 modal.addEventListener('click',e=>{if(e.target===modal)closeModal();});
 $('mWa').addEventListener('click',e=>{
