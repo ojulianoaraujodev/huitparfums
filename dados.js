@@ -4,7 +4,7 @@
 // ESTOQUE: altere os números. Com 0, o perfume aparece esmaecido com a tarja "Sem estoque".
 var STOCK={
  // Masculinos
- "212 Heroes":5,"Acqua di Giò":2,"Acqua di Giò Parfum":1,"Armani Code":1,"Black XS":3,"Boss Bottled":2,"Boss in Motion":3,"K":4,
+ "212 Heroes":5,"Acqua di Giò":2,"Acqua di Giò Parfum":1,"Armani Code":1,"Black XS":3,"Boss Bottled":2,"Boss in Motion":3,"K":3,
  "Ferrari Black":2,"Invictus Elixir":6,"Invictus Absolu":6,"Le Male Elixir":8,"Man in Black":1,"L'Eau d'Issey Masc":3,"MySelf":3,
  "Prada L'Homme":2,"Pure XS":4,"Sauvage":4,"Scandal Absolu":4,"Eros":1,"Vibrato":3,
  "Vip Black":4,"212 Men":0,"Polo Blue Gold Blend":0,"Born in Roma Uomo":1,"Bleu de Chanel":0,"Stronger With You Absolutely":0,"Pure Malt":0,"One Million":4,
