@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /index%20(1).html
+Disallow: /tools/
+
+Sitemap: https://catalogohuitparfums.shop/sitemap.xml
