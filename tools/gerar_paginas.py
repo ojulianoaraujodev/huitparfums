@@ -217,9 +217,9 @@ CSS_LINK = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link re
             '<link rel="stylesheet" href="/paginas.css">')
 GA = ('<script async src="https://www.googletagmanager.com/gtag/js?id=G-9NMB0LWTQM"></script>'
       "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-9NMB0LWTQM');</script>")
-HEADER = ('<div class="promo-bar">Eau de Parfum 50ml · Peça pelo WhatsApp</div>'
+HEADER = ('<div class="topo"><div class="promo-bar frete"><svg class="fg-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5h11v3h3.6L21 11.6V17h-2a2.5 2.5 0 0 1-5 0H9a2.5 2.5 0 0 1-5 0H3zm11 5v4.2c.4-.2.9-.2 1.5-.2 1 0 1.8.4 2.3 1H19v-2.6L16.8 10zM6.5 16a1 1 0 1 0 0 2 1 1 0 0 0 0-2m10 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2"/></svg><span><b>Frete grátis</b><span class="fg-br"> para todo o Brasil</span> a partir de <b>2 frascos</b> <span class="fg-cup">cupom <b>FRETE</b></span></span></div>'
           '<header><a class="logo" href="/" aria-label="Huit Parfums, página inicial"><img src=\"/img/logo-huit.png\" alt=\"Huit Parfums\" width=\"400\" height=\"232\"></a>'
-          '<nav><a href="/perfumes-inspirados-femininos/">Femininos</a><a href="/perfumes-inspirados-masculinos/">Masculinos</a><a class="navloja" href="https://www.lojahuitparfums.shop/" target="_blank" rel="noopener">Loja online</a></nav></header>')
+          '<nav><a href="/perfumes-inspirados-femininos/">Femininos</a><a href="/perfumes-inspirados-masculinos/">Masculinos</a><a class="navloja" href="https://www.lojahuitparfums.shop/" target="_blank" rel="noopener">Loja online</a></nav></header></div>')
 LEGAL = ('<div class="legal">Os perfumes Huit Parfums são fragrâncias próprias, inspiradas nos perfumes citados. Os nomes e marcas mencionados '
          'pertencem aos seus respectivos titulares e são usados apenas como referência olfativa. A Huit Parfums não tem vínculo com essas marcas.</div>'
          '<footer><a class="footlogo" href="/" aria-label="Huit Parfums, página inicial"><img src=\"/img/logo-huit.png\" alt=\"Huit Parfums\" loading=\"lazy\" width=\"400\" height=\"232\"></a><div class="footnote">SEU PERFUME, SUA PRIMEIRA IMPRESSÃO.</div>'

@@ -141,6 +141,9 @@ h1{font-weight:600}
 
 .promo-bar{background:#211b18;color:#e8cf9c;text-align:center;font:600 11px/1.4 Montserrat;letter-spacing:1.6px;text-transform:uppercase;padding:10px 16px}
 .promo-bar b{color:#fff;font-weight:800}
+.topo{position:sticky;top:0;z-index:20}.topo header{position:static}
+.promo-bar.frete{display:flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(90deg,#9a7444,#c9a46a 50%,#9a7444);color:#14100e;font:600 12px/1.35 Montserrat;letter-spacing:1.4px;padding:11px 14px}.promo-bar.frete b{color:#14100e;font-weight:800}.fg-ico{width:22px;height:22px;flex:none}.fg-cup{display:inline-block;margin-left:10px;padding:3px 10px;background:#14100e;color:#e8cf9c;letter-spacing:1.6px;border:1px dashed #e8cf9c}.fg-cup b{color:#fff!important}.promo-bar.frete>span{text-align:center}@media(max-width:430px){.promo-bar.frete .fg-ico{display:none}.fg-cup{margin-left:6px;padding:2px 7px;letter-spacing:.8px}}@media(max-width:430px){.fg-br{display:none}.promo-bar.frete{font-size:11.5px;letter-spacing:.8px;padding:9px 10px;gap:7px}.fg-ico{width:18px;height:18px}}
+
 .price{display:flex;align-items:baseline;gap:8px;margin:2px 0 14px;flex-wrap:wrap}
 .price strong{font:700 20px Montserrat;color:#14100e;white-space:nowrap}
 .price s{font-size:12px;color:#8b7f76;white-space:nowrap}
@@ -168,11 +171,12 @@ nav a.navloja{background:#211b18;color:#e8cf9c;padding:8px 12px}nav a.navloja:ho
 </style>
 </head>
 <body>
-<div class="promo-bar">Últimas unidades: de R$ 95 por <b>R$ 85</b> · Promoção selecionada a <b>R$ 75</b></div>
+<div class="topo"><div class="promo-bar frete"><svg class="fg-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5h11v3h3.6L21 11.6V17h-2a2.5 2.5 0 0 1-5 0H9a2.5 2.5 0 0 1-5 0H3zm11 5v4.2c.4-.2.9-.2 1.5-.2 1 0 1.8.4 2.3 1H19v-2.6L16.8 10zM6.5 16a1 1 0 1 0 0 2 1 1 0 0 0 0-2m10 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2"/></svg><span><b>Frete grátis</b><span class="fg-br"> para todo o Brasil</span> a partir de <b>2 frascos</b> <span class="fg-cup">cupom <b>FRETE</b></span></span></div>
 <header>
   <a class="logo" href="/" aria-label="Huit Parfums, página inicial"><img src="/img/logo-huit.png" alt="Huit Parfums" width="400" height="232"></a>
   <nav><a href="#femininos">Femininos</a><a href="#masculinos">Masculinos</a><a href="#sobre">Nossa essência</a><a class="navloja" href="https://www.lojahuitparfums.shop/" target="_blank" rel="noopener">Loja online</a></nav>
 </header>
+</div>
 <section class="hero">
   <div class="hero-inner">
     <div class="eyebrow">Catálogo Huit Parfums</div>
@@ -336,7 +340,7 @@ M.forEach(m=>{
   a.innerHTML='<div class="photo"><img loading="lazy" alt=""></div><div class="info"><div class="brand"></div><div class="name"></div><div class="type"></div><a class="ask" href="#">Ver detalhes</a></div>';
   const img=a.querySelector('img');img.src=IMGS[m.n]||PH;img.alt='Huit Parfums inspirado em '+m.n;
   a.querySelector('.brand').textContent=m.br;a.querySelector('.name').textContent=m.n;a.querySelector('.type').textContent=m.ty;
-  a.querySelector('.ask').dataset.product=m.n;if(window.SLUGS&&SLUGS[m.n])a.querySelector('.ask').href='/perfumes/'+SLUGS[m.n]+'/';if(window.SLUGS&&SLUGS[m.n])a.querySelector('.ask').href='/perfumes/'+SLUGS[m.n]+'/';if(window.SLUGS&&SLUGS[m.n])a.querySelector('.ask').href='/perfumes/'+SLUGS[m.n]+'/';if(window.SLUGS&&SLUGS[m.n])a.querySelector('.ask').href='/perfumes/'+SLUGS[m.n]+'/';if(window.SLUGS&&SLUGS[m.n])a.querySelector('.ask').href='/perfumes/'+SLUGS[m.n]+'/';if(window.SLUGS&&SLUGS[m.n])a.querySelector('.ask').href='/perfumes/'+SLUGS[m.n]+'/';if(window.SLUGS&&SLUGS[m.n])a.querySelector('.ask').href='/perfumes/'+SLUGS[m.n]+'/';if(window.SLUGS&&SLUGS[m.n])a.querySelector('.ask').href='/perfumes/'+SLUGS[m.n]+'/';if(window.SLUGS&&SLUGS[m.n])a.querySelector('.ask').href='/perfumes/'+SLUGS[m.n]+'/';
+  a.querySelector('.ask').dataset.product=m.n;if(window.SLUGS&&SLUGS[m.n])a.querySelector('.ask').href='/perfumes/'+SLUGS[m.n]+'/';if(window.SLUGS&&SLUGS[m.n])a.querySelector('.ask').href='/perfumes/'+SLUGS[m.n]+'/';if(window.SLUGS&&SLUGS[m.n])a.querySelector('.ask').href='/perfumes/'+SLUGS[m.n]+'/';if(window.SLUGS&&SLUGS[m.n])a.querySelector('.ask').href='/perfumes/'+SLUGS[m.n]+'/';if(window.SLUGS&&SLUGS[m.n])a.querySelector('.ask').href='/perfumes/'+SLUGS[m.n]+'/';if(window.SLUGS&&SLUGS[m.n])a.querySelector('.ask').href='/perfumes/'+SLUGS[m.n]+'/';if(window.SLUGS&&SLUGS[m.n])a.querySelector('.ask').href='/perfumes/'+SLUGS[m.n]+'/';if(window.SLUGS&&SLUGS[m.n])a.querySelector('.ask').href='/perfumes/'+SLUGS[m.n]+'/';if(window.SLUGS&&SLUGS[m.n])a.querySelector('.ask').href='/perfumes/'+SLUGS[m.n]+'/';if(window.SLUGS&&SLUGS[m.n])a.querySelector('.ask').href='/perfumes/'+SLUGS[m.n]+'/';if(window.SLUGS&&SLUGS[m.n])a.querySelector('.ask').href='/perfumes/'+SLUGS[m.n]+'/';if(window.SLUGS&&SLUGS[m.n])a.querySelector('.ask').href='/perfumes/'+SLUGS[m.n]+'/';
   grid.insertBefore(a,emptyEl);
 });
 const search = document.getElementById('search');
