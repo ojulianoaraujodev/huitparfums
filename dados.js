@@ -18,8 +18,10 @@ var STOCK={
 // Em falta, mas já em produção (tarja diferente)
 var PRODUCING=new Set(["212 Men"]);
 
-// PREÇOS: ORIGINAL é o valor riscado que aparece no site. O valor de venda é informado pelo WhatsApp.
-var PRICE=85, ORIGINAL=129.90;
+// PREÇOS: PRICE é o valor no Pix pelo WhatsApp, ORIGINAL é o valor riscado e PRECO_LOJA é o valor na loja online.
+var PRICE=85, ORIGINAL=129.90, PRECO_LOJA=99.90;
+// AVISO_PRECO aparece no detalhe e na página de cada perfume. Deixe "" para esconder.
+var AVISO_PRECO="Últimos frascos no preço antigo. Em breve R$ 95,00.";
 var PROMO={};
 
 // LOJA ONLINE: endereço de cada perfume na loja (lojahuitparfums.shop). Perfume fora da lista fica só com o WhatsApp.
