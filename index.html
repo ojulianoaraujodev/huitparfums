@@ -316,7 +316,7 @@ html.ready .hero-inner .qz-link{opacity:1;transform:none;transition-delay:1.35s}
 .qz-rep{position:absolute;left:10px;bottom:10px;background:#a5432f;color:#fff;font:700 9px Montserrat;letter-spacing:1.4px;text-transform:uppercase;padding:6px 9px}
 .qz-av{text-decoration:none;font-size:9.5px!important;min-height:42px;margin-top:0!important}
 .qz-rp{display:block;font:700 8.5px Montserrat;font-style:normal;letter-spacing:1.3px;text-transform:uppercase;color:#e58a74;margin-top:3px}
-.qz-bell{width:38px;height:38px;border:1px solid rgba(227,198,159,.45);display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:15px;filter:grayscale(1) brightness(1.6)}
+.qz-bell{width:38px;height:38px;border:1px solid rgba(227,198,159,.45);display:flex;align-items:center;justify-content:center;color:#e8cf9c;text-decoration:none}
 .qz-bell:hover{background:rgba(227,198,159,.15)}
 @media(max-width:760px){.qz-rep{left:8px;bottom:auto;top:34px;font-size:7.5px;padding:4px 6px}}
 /* ===== Premium ===== */
@@ -854,7 +854,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.con
       var el=document.createElement('div');el.className='qz-m';el.style.animationDelay=(0.35+i*0.06)+'s';
       el.innerHTML='<img src="'+c.querySelector('.photo img').src+'" alt="'+esc(c.querySelector('.photo img').alt)+'"><div class="t"><small>Inspirado em</small><b>'+esc(c.querySelector('.name').textContent)+'</b><span>'+Math.max(pct,70)+'% compatível · '+esc(c.querySelector('.type').textContent)+'</span></div><div class="bt"><button type="button" class="vd" aria-label="Ver detalhes">→</button></div>';
       if(KIT&&p.q>0)el.querySelector('.bt').appendChild(KIT.wideButton(p.k,c.querySelector('.name').textContent,c.querySelector('.photo img').src));
-      else{el.querySelector('.t span').insertAdjacentHTML('afterend','<em class="qz-rp">Em reposição</em>');el.querySelector('.bt').insertAdjacentHTML('beforeend','<a class="qz-bell" target="_blank" rel="noopener" aria-label="Avise-me quando chegar" href="'+avise(p.k)+'">🔔</a>');}
+      else{el.querySelector('.t span').insertAdjacentHTML('afterend','<em class="qz-rp">Em reposição</em>');el.querySelector('.bt').insertAdjacentHTML('beforeend','<a class="qz-bell" target="_blank" rel="noopener" aria-label="Avise-me quando chegar" href="'+avise(p.k)+'"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></a>');}
       el.querySelector('.vd').onclick=function(){close();setTimeout(function(){openModal(c);},350);};
       mg.appendChild(el);
     });
