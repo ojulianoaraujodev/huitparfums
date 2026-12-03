@@ -276,6 +276,49 @@ html.ready .hero-inner .qz-link{opacity:1;transform:none;transition-delay:1.35s}
 @media(max-width:700px){.last{left:0;right:0;bottom:0;text-align:center;font-size:8px;letter-spacing:1px;padding:7px 6px 7px 14px;box-shadow:none;background:rgba(20,16,14,.88)}.last::before{position:static;display:inline-block;vertical-align:middle;margin:-2px 6px 0 0;width:5px;height:5px}.photo .last~.kit-add,.photo .kit-add:has(~.last){bottom:36px}}
 .modal.open~.kit-fab,html.qz-on .kit-fab{transform:scale(0)!important}
 .mbody .kit-btn{margin-top:10px}
+
+/* Quiz em destaque */
+.qz-link{display:inline-flex!important;align-items:center;gap:14px;margin-top:26px!important;padding:12px 20px 12px 12px!important;background:linear-gradient(135deg,#c9a46a,#e8cf9c 50%,#b18b5e)!important;color:#14100e!important;border:0!important;text-align:left;box-shadow:0 10px 30px rgba(201,164,106,.35);position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s}
+.qz-link:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(201,164,106,.5)}
+.qz-link::after{content:"";position:absolute;top:0;bottom:0;left:0;width:35%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);animation:shine 3.5s ease-in-out 2.5s infinite}
+.qz-link .qz-ic{flex:none;width:38px;height:38px;border-radius:50%;background:#14100e;color:#e8cf9c;display:flex;align-items:center;justify-content:center;font-size:16px}
+.qz-link .qz-tx{font:700 12px Montserrat;letter-spacing:1.4px;text-transform:uppercase;line-height:1.3}
+.qz-link .qz-tx small{display:block;font:500 10.5px Montserrat;letter-spacing:.3px;text-transform:none;opacity:.8}
+.qz-link .qz-ar{font-size:18px;transition:transform .3s}.qz-link:hover .qz-ar{transform:translateX(5px)}
+@media(max-width:430px){.qz-link{display:flex!important;width:100%}}
+.qz-cta{background:radial-gradient(ellipse at 15% 50%,#3a2e25,#14100e 65%)!important;border:0!important;padding:56px 7%!important;position:relative;overflow:hidden}
+.qz-cta::before{content:"";position:absolute;inset:14px;border:1px solid rgba(201,164,106,.3);pointer-events:none}
+.qz-cta .qz-k{color:#c9a46a}
+.qz-cta h2{color:#fff!important;font-size:46px!important}
+.qz-cta h2 em{font-style:italic;background:linear-gradient(90deg,#d6b98f,#f3e1b8,#b18b5e,#f3e1b8,#d6b98f);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:goldText 6s linear infinite}
+.qz-cta p{color:#cfc3b6!important;font-size:14px!important}
+.qz-go{background:linear-gradient(135deg,#c9a46a,#e8cf9c 50%,#b18b5e)!important;color:#14100e!important;height:60px!important;box-shadow:0 10px 30px rgba(201,164,106,.3)}
+.qz-go::after{background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent)!important}
+@media(max-width:700px){.qz-cta{padding:44px 8%!important}.qz-cta h2{font-size:34px!important}}
+/* Mais sugestões */
+.qz-more{margin-top:34px}
+.qz-more h5{font:600 10px Montserrat;letter-spacing:3px;text-transform:uppercase;color:#c9a46a;text-align:center;margin:0 0 16px}
+.qz-mg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.qz-m{display:flex;gap:12px;align-items:center;background:rgba(255,250,244,.06);border:1px solid rgba(227,198,159,.22);padding:10px;animation:qzUp .8s cubic-bezier(.19,1,.22,1) both}
+.qz-m img{width:72px;height:72px;object-fit:cover;flex:none;background:#211b18}
+.qz-m .t{flex:1;min-width:0}
+.qz-m .t small{font:600 8px Montserrat;letter-spacing:1.6px;text-transform:uppercase;color:#c9a46a}
+.qz-m .t b{display:block;font:700 19px/1.1 'Cormorant Garamond',serif;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qz-m .t span{font:500 10px Montserrat;color:#bfb3a7}
+.qz-m .bt{display:flex;flex-direction:column;gap:6px;flex:none}
+.qz-m .bt button{width:38px;height:38px;border:1px solid rgba(227,198,159,.45);background:none;color:#e8cf9c;cursor:pointer;display:flex;align-items:center;justify-content:center;font:600 15px Montserrat;padding:0}
+.qz-m .bt button:hover{background:rgba(227,198,159,.15)}
+.qz-m .bt .kit-btn{margin:0;min-height:38px;width:38px;padding:0;border-color:rgba(227,198,159,.45);color:#e8cf9c}
+.qz-m .bt .kit-btn span{display:none}.qz-m .bt .kit-btn.on{background:#b18b5e;color:#fff;border-color:#b18b5e}
+@media(max-width:900px){.qz-mg{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.qz-mg{grid-template-columns:1fr;max-width:400px;margin:0 auto}}
+
+.qz-rep{position:absolute;left:10px;bottom:10px;background:#a5432f;color:#fff;font:700 9px Montserrat;letter-spacing:1.4px;text-transform:uppercase;padding:6px 9px}
+.qz-av{text-decoration:none;font-size:9.5px!important;min-height:42px;margin-top:0!important}
+.qz-rp{display:block;font:700 8.5px Montserrat;font-style:normal;letter-spacing:1.3px;text-transform:uppercase;color:#e58a74;margin-top:3px}
+.qz-bell{width:38px;height:38px;border:1px solid rgba(227,198,159,.45);display:flex;align-items:center;justify-content:center;color:#e8cf9c;text-decoration:none}
+.qz-bell:hover{background:rgba(227,198,159,.15)}
+@media(max-width:760px){.qz-rep{left:8px;bottom:auto;top:34px;font-size:7.5px;padding:4px 6px}}
 /* ===== Premium ===== */
 html.loading{overflow:hidden}
 .ld{position:fixed;inset:0;z-index:999;background:#0f0c0a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:transform 1s cubic-bezier(.76,0,.24,1)}
@@ -364,14 +407,14 @@ d.classList.add('loading');setTimeout(function(){l.classList.add('out');d.classL
     <h1><span class="ln"><span>Seu perfume,</span></span><span class="ln"><span class="gold">sua primeira impressão.</span></span></h1>
     <p>Fragrâncias marcantes para transformar momentos em memórias. Descubra a seleção Huit Parfums e encontre o aroma que combina com você.</p>
     <a class="cta" href="#femininos">Linha feminina</a> <a class="cta" href="#masculinos" style="margin-left:8px">Linha masculina</a>
-    <button type="button" class="qz-link qz-open">Não sabe qual escolher? <b>Descubra seu perfume ideal</b> <span>→</span></button>
+    <button type="button" class="qz-link qz-open"><span class="qz-ic">✦</span><span class="qz-tx"><small>Não sabe qual escolher?</small>Descubra seu perfume ideal</span><span class="qz-ar">→</span></button>
   </div>
   <a class="scroll-cue" href="#colecao" aria-label="Ver a coleção"><span>Role</span><i></i></a>
 </section>
 <div class="marquee" aria-hidden="true"><div class="mq-track"><span>Eau de Parfum 50ml</span><b>✦</b><span>Inspirado nos grandes perfumes</span><b>✦</b><span>Alta fixação</span><b>✦</b><span>Frete grátis a partir de 2 frascos</span><b>✦</b><span>Seu perfume, sua primeira impressão</span><b>✦</b><span>Eau de Parfum 50ml</span><b>✦</b><span>Inspirado nos grandes perfumes</span><b>✦</b><span>Alta fixação</span><b>✦</b><span>Frete grátis a partir de 2 frascos</span><b>✦</b><span>Seu perfume, sua primeira impressão</span><b>✦</b></div></div>
 <section class="qz-cta" aria-label="Teste de perfume">
   <div class="qz-cta-in">
-    <div><div class="qz-k">Teste rápido · 30 segundos</div><h2>Descubra seu perfume ideal</h2><p>Responda 4 perguntas e veja as 3 fragrâncias da Huit que mais combinam com você.</p></div>
+    <div><div class="qz-k">✦ Teste rápido · 30 segundos</div><h2>Descubra seu <em>perfume ideal</em></h2><p>Responda 4 perguntas e receba as fragrâncias da Huit que mais combinam com você, ou com quem vai ganhar o presente.</p></div>
     <button type="button" class="qz-go qz-open">Fazer o teste <span>→</span></button>
   </div>
 </section>
@@ -757,15 +800,15 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.con
     var it=ans.it,iok= it==='suave'?/leve|^moderada$/.test(p.int): it==='marc'?/moderada|^alta$/.test(p.int): /alta/.test(p.int)||has('marcante');
     if(iok){s+=2.5;why.push({suave:'Discreto',marc:'Presença na medida',forte:'Marcante'}[it]);}
     if(it==='forte'&&/muito alta/.test(p.int))s+=.5;
-    if(p.q>0)s+=1;
+    if(p.q>0)s+=.3;
     return {s:s,why:why};
   }
+  function avise(k){return 'https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent('Olá! Fiz o teste no catálogo e quero ser avisado(a) quando o perfume Huit Parfums inspirado em '+k+' voltar ao estoque.');}
   function results(){
     var g=(ans.g==='f'||ans.g==='pf')?'f':'m';
     var list=cards.map(profile).filter(function(p){return p.g===g;}).map(function(p){var r=score(p);p.s=r.s;p.why=r.why;return p;});
-    var inS=list.filter(function(p){return p.q>0;});if(inS.length>=3)list=inS;
     list.sort(function(a,b){return b.s-a.s||b.q-a.q;});
-    return list.slice(0,3);
+    return list.slice(0,9);
   }
   function build(){
     qz=document.createElement('div');qz.className='qz';qz.setAttribute('role','dialog');qz.setAttribute('aria-label','Descubra seu perfume ideal');
@@ -792,17 +835,28 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.con
     setTimeout(showRes,1300);
   }
   function showRes(){
-    var r=results(),top=r.length?r[0].s:1,pres=ans.g==='pf'||ans.g==='pm';
+    var all=results(),r=all.slice(0,3),more=all.slice(3),top=r.length?r[0].s:1,pres=ans.g==='pf'||ans.g==='pm';
     track('quiz_concluido',{genero:ans.g,ocasiao:ans.oc,estilo:ans.st,intensidade:ans.it,top1:r[0]&&r[0].k});
-    body.innerHTML='<div class="qz-step qz-res"><div class="qz-n">Seu resultado</div><h3>'+(pres?'O presente perfeito':'Suas fragrâncias ideais')+'</h3><div class="sub">As 3 opções do catálogo Huit que mais combinam com as suas respostas.</div><div class="qz-cards"></div><button type="button" class="qz-again">Refazer o teste</button></div>';
+    body.innerHTML='<div class="qz-step qz-res"><div class="qz-n">Seu resultado</div><h3>'+(pres?'O presente perfeito':'Suas fragrâncias ideais')+'</h3><div class="sub">As 3 opções do catálogo Huit que mais combinam com as suas respostas.</div><div class="qz-cards"></div>'+(more.length?'<div class="qz-more"><h5>Também combinam com você</h5><div class="qz-mg"></div></div>':'')+'<button type="button" class="qz-again">Refazer o teste</button></div>';
     var box=body.querySelector('.qz-cards');
     r.forEach(function(p,i){
       var c=p.c,pct=Math.round(72+Math.min(1,p.s/Math.max(top,1))*(i===0?26:22)-i*2);
       var el=document.createElement('div');el.className='qz-c';
       el.innerHTML='<div class="ph"><img src="'+c.querySelector('.photo img').src+'" alt="'+esc(c.querySelector('.photo img').alt)+'"><span class="pct">'+pct+'% compatível</span>'+(i===0?'<span class="best">Melhor escolha</span>':'')+'</div><div class="bd"><small>Inspirado em</small><h4>'+esc(c.querySelector('.name').textContent)+'</h4><div class="br">'+esc(c.dataset.brand)+'</div><div class="why">'+(p.why.length?p.why:[c.querySelector('.type').textContent]).map(function(w){return '<span>'+esc(w)+'</span>';}).join('')+'</div><div class="acts"><button type="button" class="vd">Ver detalhes</button></div></div>';
       if(KIT&&p.q>0)el.querySelector('.acts').appendChild(KIT.wideButton(p.k,c.querySelector('.name').textContent,c.querySelector('.photo img').src));
+      else{el.querySelector('.ph').insertAdjacentHTML('beforeend','<span class="qz-rep">Em reposição</span>');el.querySelector('.acts').insertAdjacentHTML('beforeend','<a class="kit-btn qz-av" target="_blank" rel="noopener" href="'+avise(p.k)+'">Avise-me quando chegar</a>');}
       el.querySelector('.vd').onclick=function(){close();setTimeout(function(){openModal(c);},350);};
       box.appendChild(el);
+    });
+    var mg=body.querySelector('.qz-mg');
+    more.forEach(function(p,i){
+      var c=p.c,pct=Math.round(72+Math.min(1,p.s/Math.max(top,1))*20-(i+3)*2);
+      var el=document.createElement('div');el.className='qz-m';el.style.animationDelay=(0.35+i*0.06)+'s';
+      el.innerHTML='<img src="'+c.querySelector('.photo img').src+'" alt="'+esc(c.querySelector('.photo img').alt)+'"><div class="t"><small>Inspirado em</small><b>'+esc(c.querySelector('.name').textContent)+'</b><span>'+Math.max(pct,70)+'% compatível · '+esc(c.querySelector('.type').textContent)+'</span></div><div class="bt"><button type="button" class="vd" aria-label="Ver detalhes">→</button></div>';
+      if(KIT&&p.q>0)el.querySelector('.bt').appendChild(KIT.wideButton(p.k,c.querySelector('.name').textContent,c.querySelector('.photo img').src));
+      else{el.querySelector('.t span').insertAdjacentHTML('afterend','<em class="qz-rp">Em reposição</em>');el.querySelector('.bt').insertAdjacentHTML('beforeend','<a class="qz-bell" target="_blank" rel="noopener" aria-label="Avise-me quando chegar" href="'+avise(p.k)+'"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></a>');}
+      el.querySelector('.vd').onclick=function(){close();setTimeout(function(){openModal(c);},350);};
+      mg.appendChild(el);
     });
     if(KIT)KIT.render();
     body.querySelector('.qz-again').onclick=function(){ans={};step=0;draw();};
