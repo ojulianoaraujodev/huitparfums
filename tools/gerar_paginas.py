@@ -285,7 +285,7 @@ for p in prods:
             '<h2 class="mh">Pirâmide olfativa</h2>'
             '<ul class="pyr"><li><b>Saída</b><span>%s</span></li><li><b>Coração</b><span>%s</span></li><li><b>Fundo</b><span>%s</span></li></ul>'
             '<div class="facts">%s</div>'
-            '<a class="wa" id="pWa" href="https://wa.me/555191128040?text=%s" target="_blank" rel="noopener">Consultar valor no WhatsApp</a>'
+            '<a class="wa" id="pWa" href="https://wa.me/555191128040?text=%s" target="_blank" rel="noopener">Comprar pelo WhatsApp</a>'
             '<a class="loja" id="pLoja" href="https://www.lojahuitparfums.shop/" target="_blank" rel="noopener" hidden>Comprar no site</a>'
             '<p class="note">As notas acima são as do perfume original, usadas como referência para a fragrância Huit Parfums.</p>'
             '</div></article>'
@@ -297,7 +297,7 @@ for p in prods:
             ) % (img_of(p), esc(p["nome"]), esc(p["brand"]), esc(p["nome"]), esc(p["brand"]), gen,
                  esc(p["d"] or ""), esc(p["t"] or "—"), esc(p["c"] or "—"), esc(p["b"] or "—"),
                  "".join('<div class="fact"><span>%s</span><strong>%s</strong></div>' % (a, esc(b)) for a, b in facts),
-                 __import__("urllib.parse").parse.quote("Olá! Gostaria de consultar o valor do perfume Huit Parfums inspirado em %s." % p["key"]),
+                 __import__("urllib.parse").parse.quote("Olá! Quero o perfume Huit Parfums inspirado em %s (R$ 85,00 no Pix). Pode me ajudar com o pedido?" % p["key"]),
                  "".join(card(q) for q in rel), gurl, gens.lower(),
                  *[json.dumps(v, ensure_ascii=False).replace("<", "\\u003c") for v in
                    (p["key"], p["nome"], p["brand"], gen, p["d"] or "", SITE + img_of(p), SITE + p["url"])])
