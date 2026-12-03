@@ -312,6 +312,13 @@ html.ready .hero-inner .qz-link{opacity:1;transform:none;transition-delay:1.35s}
 .qz-m .bt .kit-btn span{display:none}.qz-m .bt .kit-btn.on{background:#b18b5e;color:#fff;border-color:#b18b5e}
 @media(max-width:900px){.qz-mg{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.qz-mg{grid-template-columns:1fr;max-width:400px;margin:0 auto}}
+
+.qz-rep{position:absolute;left:10px;bottom:10px;background:#a5432f;color:#fff;font:700 9px Montserrat;letter-spacing:1.4px;text-transform:uppercase;padding:6px 9px}
+.qz-av{text-decoration:none;font-size:9.5px!important;min-height:42px;margin-top:0!important}
+.qz-rp{display:block;font:700 8.5px Montserrat;font-style:normal;letter-spacing:1.3px;text-transform:uppercase;color:#e58a74;margin-top:3px}
+.qz-bell{width:38px;height:38px;border:1px solid rgba(227,198,159,.45);display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:15px;filter:grayscale(1) brightness(1.6)}
+.qz-bell:hover{background:rgba(227,198,159,.15)}
+@media(max-width:760px){.qz-rep{left:8px;bottom:auto;top:34px;font-size:7.5px;padding:4px 6px}}
 /* ===== Premium ===== */
 html.loading{overflow:hidden}
 .ld{position:fixed;inset:0;z-index:999;background:#0f0c0a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:transform 1s cubic-bezier(.76,0,.24,1)}
@@ -793,13 +800,13 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.con
     var it=ans.it,iok= it==='suave'?/leve|^moderada$/.test(p.int): it==='marc'?/moderada|^alta$/.test(p.int): /alta/.test(p.int)||has('marcante');
     if(iok){s+=2.5;why.push({suave:'Discreto',marc:'Presença na medida',forte:'Marcante'}[it]);}
     if(it==='forte'&&/muito alta/.test(p.int))s+=.5;
-    if(p.q>0)s+=1;
+    if(p.q>0)s+=.3;
     return {s:s,why:why};
   }
+  function avise(k){return 'https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent('Olá! Fiz o teste no catálogo e quero ser avisado(a) quando o perfume Huit Parfums inspirado em '+k+' voltar ao estoque.');}
   function results(){
     var g=(ans.g==='f'||ans.g==='pf')?'f':'m';
     var list=cards.map(profile).filter(function(p){return p.g===g;}).map(function(p){var r=score(p);p.s=r.s;p.why=r.why;return p;});
-    var inS=list.filter(function(p){return p.q>0;});if(inS.length>=3)list=inS;
     list.sort(function(a,b){return b.s-a.s||b.q-a.q;});
     return list.slice(0,9);
   }
@@ -837,6 +844,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.con
       var el=document.createElement('div');el.className='qz-c';
       el.innerHTML='<div class="ph"><img src="'+c.querySelector('.photo img').src+'" alt="'+esc(c.querySelector('.photo img').alt)+'"><span class="pct">'+pct+'% compatível</span>'+(i===0?'<span class="best">Melhor escolha</span>':'')+'</div><div class="bd"><small>Inspirado em</small><h4>'+esc(c.querySelector('.name').textContent)+'</h4><div class="br">'+esc(c.dataset.brand)+'</div><div class="why">'+(p.why.length?p.why:[c.querySelector('.type').textContent]).map(function(w){return '<span>'+esc(w)+'</span>';}).join('')+'</div><div class="acts"><button type="button" class="vd">Ver detalhes</button></div></div>';
       if(KIT&&p.q>0)el.querySelector('.acts').appendChild(KIT.wideButton(p.k,c.querySelector('.name').textContent,c.querySelector('.photo img').src));
+      else{el.querySelector('.ph').insertAdjacentHTML('beforeend','<span class="qz-rep">Em reposição</span>');el.querySelector('.acts').insertAdjacentHTML('beforeend','<a class="kit-btn qz-av" target="_blank" rel="noopener" href="'+avise(p.k)+'">Avise-me quando chegar</a>');}
       el.querySelector('.vd').onclick=function(){close();setTimeout(function(){openModal(c);},350);};
       box.appendChild(el);
     });
@@ -846,6 +854,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.con
       var el=document.createElement('div');el.className='qz-m';el.style.animationDelay=(0.35+i*0.06)+'s';
       el.innerHTML='<img src="'+c.querySelector('.photo img').src+'" alt="'+esc(c.querySelector('.photo img').alt)+'"><div class="t"><small>Inspirado em</small><b>'+esc(c.querySelector('.name').textContent)+'</b><span>'+Math.max(pct,70)+'% compatível · '+esc(c.querySelector('.type').textContent)+'</span></div><div class="bt"><button type="button" class="vd" aria-label="Ver detalhes">→</button></div>';
       if(KIT&&p.q>0)el.querySelector('.bt').appendChild(KIT.wideButton(p.k,c.querySelector('.name').textContent,c.querySelector('.photo img').src));
+      else{el.querySelector('.t span').insertAdjacentHTML('afterend','<em class="qz-rp">Em reposição</em>');el.querySelector('.bt').insertAdjacentHTML('beforeend','<a class="qz-bell" target="_blank" rel="noopener" aria-label="Avise-me quando chegar" href="'+avise(p.k)+'">🔔</a>');}
       el.querySelector('.vd').onclick=function(){close();setTimeout(function(){openModal(c);},350);};
       mg.appendChild(el);
     });
