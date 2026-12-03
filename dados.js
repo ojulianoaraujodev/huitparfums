@@ -52,7 +52,8 @@ var LOJA_LINKS={
  "Invictus Elixir":"huit-parfums-insp-invictus-elixir-50ml",
  "Scandal Absolu":"huit-parfums-insp-scandal-absolu-50ml",
  "Amo Ferragamo":"huit-parfums-insp-amo-ferragamo-50ml",
- "L'Eau d'Issey Fem":"huit-parfums-insp-leau-dissey-fem-50ml"
+ "L'Eau d'Issey Fem":"huit-parfums-insp-leau-dissey-fem-50ml",
+ "MySelf":"huit-parfums-insp-myslf-edp-50ml"
 };
 
 // ---- gerado automaticamente por tools/gerar_paginas.py (não editar abaixo) ----
