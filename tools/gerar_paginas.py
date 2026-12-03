@@ -293,7 +293,7 @@ for p in prods:
             '<p class="more"><a href="%s">Ver todos os perfumes inspirados %s</a></p></section>'
             '</main>' + LEGAL +
             '<script>window.HUIT={key:%s,nome:%s,marca:%s,genero:%s,desc:%s,img:%s,url:%s};</script>'
-            '<script src="/dados.js"></script><script src="/perfume.js"></script>'
+            '<script src="/dados.js"></script><script src="/kit.js"></script><script src="/perfume.js"></script>'
             ) % (img_of(p), esc(p["nome"]), esc(p["brand"]), esc(p["nome"]), esc(p["brand"]), gen,
                  esc(p["d"] or ""), esc(p["t"] or "—"), esc(p["c"] or "—"), esc(p["b"] or "—"),
                  "".join('<div class="fact"><span>%s</span><strong>%s</strong></div>' % (a, esc(b)) for a, b in facts),
