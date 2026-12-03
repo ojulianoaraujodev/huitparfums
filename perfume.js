@@ -19,6 +19,8 @@
     }else{
       var q=STOCK[k];
       $('pPrice').innerHTML='<s>'+brl(ORIGINAL)+'</s>'+(q>0?'<span class="qty">('+q+' em estoque)</span>':'');
+      if(q>0&&q<=2)$('pPrice').insertAdjacentHTML('beforeend','<span class="lastt">'+(q===1?'Última unidade':'Últimas unidades')+'</span>');
+      if(q>0&&window.HuitKit){var kb=HuitKit.wideButton(k,H.nome||k,H.img||'');var ref=$('pLoja')||$('pWa');ref.after(kb);HuitKit.render();}
       if(typeof LOJA_LINKS!=='undefined'&&LOJA_LINKS[k]){var lj=$('pLoja');lj.href=LOJA+LOJA_LINKS[k];lj.hidden=false;
         lj.addEventListener('click',function(){track('ir_para_loja',{item_name:k,origem:'pagina'});});}
     }

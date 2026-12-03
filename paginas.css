@@ -75,3 +75,6 @@ nav a.navloja{background:#211b18;color:#e8cf9c;padding:8px 12px}nav a.navloja:ho
 .promo-bar.frete::after{content:"";position:absolute;top:0;bottom:0;left:0;width:30%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);animation:shine 5s ease-in-out 1.2s infinite;pointer-events:none}
 .wa,.loja{transition:transform .2s,background .25s}.wa:hover,.loja:hover{transform:translateY(-2px)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.lastt{display:block;margin-top:6px;font:700 10px Montserrat;letter-spacing:1.4px;text-transform:uppercase;color:#a5432f}
+.pinfo .kit-btn{min-height:52px}
