@@ -7,7 +7,7 @@ var STOCK={
  "212 Heroes":5,"Acqua di Giò":2,"Acqua di Giò Parfum":1,"Armani Code":1,"Black XS":3,"Boss Bottled":2,"Boss in Motion":3,"K":3,
  "Ferrari Black":2,"Invictus Elixir":6,"Invictus Absolu":6,"Le Male Elixir":8,"Man in Black":1,"L'Eau d'Issey Masc":3,"MySelf":4,
  "Prada L'Homme":2,"Pure XS":4,"Sauvage":3,"Scandal Absolu":4,"Eros":0,"Vibrato":3,
- "Vip Black":4,"212 Men":0,"Polo Blue Gold Blend":0,"Born in Roma Uomo":0,"Bleu de Chanel":0,"Stronger With You Absolutely":0,"Pure Malt":0,"Light Blue Masc":0,"One Million":1,
+ "Vip Black":3,"212 Men":0,"Polo Blue Gold Blend":0,"Born in Roma Uomo":0,"Bleu de Chanel":0,"Stronger With You Absolutely":0,"Pure Malt":0,"Light Blue Masc":0,"One Million":1,
  // Femininos
  "212 VIP":1,"Amo Ferragamo":6,"Atheeri Lattafa":5,"Baccarat 540 Extrait":4,"Chloé":1,"Euphoria CK":1,"J'adore Dior":2,"Light Blue Fem":2,
  "L'Eau d'Issey Fem":3,"Narciso For Her":4,"Libre":0,
