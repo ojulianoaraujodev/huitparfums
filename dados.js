@@ -25,6 +25,8 @@ var AVISO_PRECO="Últimos frascos no preço antigo. Em breve R$ 95,00.";
 var PROMO={};
 
 // LOJA ONLINE: endereço de cada perfume na loja (lojahuitparfums.shop). Perfume fora da lista fica só com o WhatsApp.
+// MOSTRAR_LOJA: true mostra o botão "Comprar no site" e o preço da loja no catálogo; false esconde tudo.
+var MOSTRAR_LOJA=false;
 var LOJA="https://www.lojahuitparfums.shop/";
 var LOJA_LINKS={
  "Eros":"huit-parfums-insp-eros-50ml",
