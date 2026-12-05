@@ -9,7 +9,7 @@
   var brl=function(v){return 'R$ '+v.toFixed(2).replace('.',',');};
   var $=function(id){return document.getElementById(id);};
   function precoHTML(k){var pr=(typeof PROMO!=='undefined'&&PROMO[k])||PRICE;
-    return '<span class="pr1"><s>'+brl(ORIGINAL)+'</s><strong>'+brl(pr)+'</strong></span><span class="pix">no Pix pelo WhatsApp</span>'+((typeof LOJA_LINKS!=='undefined'&&LOJA_LINKS[k])?'<span class="site">ou '+brl(PRECO_LOJA)+' no site em até 5x sem juros</span>':'');}
+    return '<span class="pr1"><s>'+brl(ORIGINAL)+'</s><strong>'+brl(pr)+'</strong></span><span class="pix">no Pix pelo WhatsApp</span>'+((typeof MOSTRAR_LOJA!=='undefined'&&MOSTRAR_LOJA&&typeof LOJA_LINKS!=='undefined'&&LOJA_LINKS[k])?'<span class="site">ou '+brl(PRECO_LOJA)+' no site em até 5x sem juros</span>':'');}
   function track(n,p){try{if(typeof gtag==='function')gtag('event',n,p);}catch(e){}}
 
   if(temDados){
@@ -23,7 +23,7 @@
       $('pPrice').innerHTML=precoHTML(k)+(q>0?'<span class="qty">('+q+' em estoque)</span>':'')+(AVISO_PRECO?'<span class="aviso">'+AVISO_PRECO+'</span>':'');
       if(q>0&&q<=2)$('pPrice').insertAdjacentHTML('beforeend','<span class="lastt">'+(q===1?'Última unidade':'Últimas unidades')+'</span>');
       if(q>0&&window.HuitKit){var kb=HuitKit.wideButton(k,H.nome||k,H.img||'');var ref=$('pLoja')||$('pWa');ref.after(kb);HuitKit.render();}
-      if(typeof LOJA_LINKS!=='undefined'&&LOJA_LINKS[k]){var lj=$('pLoja');lj.href=LOJA+LOJA_LINKS[k];lj.hidden=false;
+      if(typeof MOSTRAR_LOJA!=='undefined'&&MOSTRAR_LOJA&&typeof LOJA_LINKS!=='undefined'&&LOJA_LINKS[k]){var lj=$('pLoja');lj.href=LOJA+LOJA_LINKS[k];lj.hidden=false;
         lj.addEventListener('click',function(){track('ir_para_loja',{item_name:k,origem:'pagina'});});}
     }
   }
