@@ -1,6 +1,6 @@
 /* Huit Parfums · Monte seu kit (sacola enviada pelo WhatsApp) */
 (function(){
-  var WA='555191128040', KEY='huitKit', FREE=2;
+  var WA='555191128040', KEY='huitKit', FREE=3;
   function track(n,p){try{if(typeof gtag==='function')gtag('event',n,p);}catch(e){}}
   function stock(k){return (typeof STOCK!=='undefined'&&k in STOCK)?STOCK[k]:99;}
   var items=[];
@@ -97,7 +97,7 @@
     fab.querySelector('.n').textContent=t;fab.classList.toggle('show',t>0);
     var head='<div class="kit-hd"><div><small>Huit Parfums</small><h3>Meu kit</h3></div><button class="kit-x" type="button" aria-label="Fechar">×</button></div>';
     var pg='<div class="kit-pg">'+(falta>0?'Falta <b>'+falta+(falta>1?' frascos':' frasco')+'</b> para você ganhar <b>frete grátis</b> para todo o Brasil.':'<b>Frete grátis liberado!</b> Use o cupom <span class="kit-cup">FRETE</span>')+'<div class="kit-bar"><i style="width:'+Math.min(100,t/FREE*100)+'%"></i></div></div>';
-    var ls=items.length?items.map(function(i){var mx=stock(i.k);return '<div class="kit-it"><img src="'+esc(i.img||'/img/huit-sem-foto.svg')+'" alt=""><div class="t"><small>Inspirado em</small><div>'+esc(i.n)+'</div><div class="pv">'+brl(unit(i.k))+' no Pix</div><div class="kit-q"><button type="button" data-a="-" data-k="'+esc(i.k)+'" aria-label="Diminuir">−</button><span>'+i.q+'</span><button type="button" data-a="+" data-k="'+esc(i.k)+'" aria-label="Aumentar"'+(i.q>=mx?' disabled':'')+'>+</button></div></div><button class="kit-rm" type="button" data-a="rm" data-k="'+esc(i.k)+'">Remover</button></div>';}).join(''):'<div class="kit-empty"><b>Seu kit está vazio</b>Toque na sacolinha das fotos para adicionar perfumes. A partir de 2 frascos o frete é grátis.</div>';
+    var ls=items.length?items.map(function(i){var mx=stock(i.k);return '<div class="kit-it"><img src="'+esc(i.img||'/img/huit-sem-foto.svg')+'" alt=""><div class="t"><small>Inspirado em</small><div>'+esc(i.n)+'</div><div class="pv">'+brl(unit(i.k))+' no Pix</div><div class="kit-q"><button type="button" data-a="-" data-k="'+esc(i.k)+'" aria-label="Diminuir">−</button><span>'+i.q+'</span><button type="button" data-a="+" data-k="'+esc(i.k)+'" aria-label="Aumentar"'+(i.q>=mx?' disabled':'')+'>+</button></div></div><button class="kit-rm" type="button" data-a="rm" data-k="'+esc(i.k)+'">Remover</button></div>';}).join(''):'<div class="kit-empty"><b>Seu kit está vazio</b>Toque na sacolinha das fotos para adicionar perfumes. A partir de 3 frascos o frete é grátis.</div>';
     var ft='<div class="kit-ft">'+(t?'<div class="kit-tot"><span>Total no Pix</span><b>'+brl(valor())+'</b></div>':'')+'<a class="kit-send" target="_blank" rel="noopener" aria-disabled="'+(t?'false':'true')+'" href="https://wa.me/'+WA+'?text='+encodeURIComponent(msg())+'">'+WAI+'Enviar pedido pelo WhatsApp</a><div class="kit-note">Pagamento no Pix. Você confirma a entrega direto com a gente.</div></div>';
     pn.innerHTML=head+pg+'<div class="kit-ls">'+ls+'</div>'+ft;
     document.querySelectorAll('[data-kit]').forEach(function(b){var on=!!find(b.dataset.kit);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);
@@ -113,7 +113,7 @@
     items.push({k:k,n:n,img:img,q:1});save();
     fab.classList.remove('bump');void fab.offsetWidth;fab.classList.add('bump');
     var t=total();
-    toast(t>=FREE?'<b>Frete grátis liberado!</b> Cupom FRETE':'Adicionado! Falta <b>'+(FREE-t)+' frasco</b> para o frete grátis');
+    toast(t>=FREE?'<b>Frete grátis liberado!</b> Cupom FRETE':'Adicionado! Falta <b>'+(FREE-t)+(FREE-t>1?' frascos':' frasco')+'</b> para o frete grátis');
     track('add_to_cart',{item_name:k,itens:t});
   }
   // botão de sacolinha sobre uma foto (catálogo)
