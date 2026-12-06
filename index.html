@@ -397,6 +397,17 @@ html.cc,html.cc *{cursor:none!important}html.cc input,html.cc textarea{cursor:te
 @media(max-width:1100px){.scroll-cue{display:none}}
 @media(max-width:700px){.hero-media{inset:-5% 0}.hero-img{left:0;width:100%;aspect-ratio:auto;background-position:70% center;background-size:cover;-webkit-mask-image:none;mask-image:none}.hero-shade{background:linear-gradient(180deg,rgba(33,27,24,.9),rgba(33,27,24,.68))}.scroll-cue{display:none}.mq-track span{font-size:21px}.marquee{padding:13px 0}}
 @media(prefers-reduced-motion:reduce){.ld{display:none}.hero-img{transform:none}.hero-inner .eyebrow,.hero-inner p,.hero-inner .cta,.hero h1 .ln>span,.wr .w{opacity:1!important;transform:none!important;filter:none!important}.product.rv .photo img{clip-path:none!important}.mq-track{animation:none}}
+
+/* borrifo ao abrir o card */
+.mbox{position:relative}
+.spr{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:4;display:none}
+.spr.on{display:block}
+.spr canvas{position:absolute;left:0;top:0;width:100%;height:100%}
+.spr .btl{position:absolute;width:84px;height:auto;opacity:0;filter:drop-shadow(0 10px 18px rgba(33,27,24,.28))}
+.spr .btl .cap{transform-box:fill-box;transform-origin:50% 100%}
+.mbody.spray>*:not(.mx){opacity:0;filter:blur(9px);transform:translateX(-16px)}
+.mbody.spray.go>*:not(.mx){opacity:1;filter:none;transform:none;transition:opacity .75s ease,filter .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+@media(prefers-reduced-motion:reduce){.spr{display:none!important}.mbody.spray>*{opacity:1!important;filter:none!important;transform:none!important}}
 </style>
 </head>
 <body>
@@ -499,6 +510,7 @@ d.classList.add('loading');setTimeout(function(){l.classList.add('out');d.classL
 </section>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mName" aria-hidden="true">
   <div class="mbox">
+    <div class="spr" id="spr" aria-hidden="true"><canvas id="sprC"></canvas><svg class="btl" id="sprB" viewBox="0 0 62 112"><g class="cap" id="sprCap"><rect x="22" y="2" width="18" height="20" rx="2" fill="#c9a06a"/><rect x="22" y="2" width="6" height="20" fill="#e8cc96" opacity=".7"/><rect x="39" y="9" width="4" height="3" fill="#7a5a32"/></g><rect x="27" y="22" width="8" height="6" fill="#b9b2a8"/><rect x="4" y="28" width="54" height="80" rx="4" fill="rgba(222,206,184,.75)" stroke="rgba(33,27,24,.45)"/><rect x="7" y="31" width="7" height="74" rx="3" fill="rgba(255,255,255,.6)"/><rect x="13" y="46" width="36" height="44" fill="#16120f"/><rect x="16" y="49" width="30" height="38" fill="none" stroke="#c9a06a" stroke-width=".8"/><text x="31" y="66" text-anchor="middle" font-family="Georgia,serif" font-size="9.5" fill="#d9b67c" letter-spacing=".5">HUIT</text><text x="31" y="74" text-anchor="middle" font-family="Montserrat,Arial" font-size="3.6" fill="#d9b67c" letter-spacing="1">PARFUMS</text></svg></div>
     <div class="mimg" id="mImgBox"><img id="mImg" alt=""><div class="stamp l" id="mStamp">Inspiração</div><div class="band" id="mBand">Sem estoque<small>Em breve de volta</small></div></div>
     <div class="mbody">
       <button class="mx" id="mX" aria-label="Fechar">×</button>
@@ -745,9 +757,53 @@ function openModal(card){
   if(window.SLUGS&&SLUGS[key])$('mPage').href='/perfumes/'+SLUGS[key]+'/';
   lastFocus=document.activeElement;
   modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.classList.add('lock');
-  modal.querySelector('.mbox').scrollTop=0;$('mClose').focus();
+  modal.querySelector('.mbox').scrollTop=0;$('mClose').focus({preventScroll:true});
+  spray();
 }
-function closeModal(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.classList.remove('lock');if(lastFocus)lastFocus.focus();}
+/* borrifo: o frasco borrifa e as informações aparecem a partir da névoa */
+const SPR={raf:0,tms:[]};
+function sprayStop(){cancelAnimationFrame(SPR.raf);SPR.tms.forEach(clearTimeout);SPR.tms=[];
+  const o=$('spr');if(o)o.classList.remove('on');const b=modal.querySelector('.mbody');b.classList.remove('spray','go');[...b.children].forEach(c=>c.style.transitionDelay='');}
+function spray(){
+  sprayStop();
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const box=modal.querySelector('.mbox'),body=box.querySelector('.mbody'),img=$('mImgBox'),ov=$('spr'),cv=$('sprC'),bt=$('sprB'),cap=$('sprCap');
+  const W=box.clientWidth,H=box.clientHeight,dpr=Math.min(2,window.devicePixelRatio||1);
+  ov.style.height=H+'px';cv.width=W*dpr;cv.height=H*dpr;const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);
+  const two=getComputedStyle(box).gridTemplateColumns.split(' ').length>1;
+  const bx=two?img.offsetWidth-42:14, by=two?48:img.offsetHeight+6;
+  bt.style.left=bx+'px';bt.style.top=by+'px';
+  const nx=bx+58, ny=by+16; // bico do borrifador
+  ov.classList.add('on');
+  // conteúdo some e reaparece em sequência, acompanhando a névoa
+  const kids=[...body.children].filter(c=>!c.classList.contains('mx'));
+  body.classList.add('spray');void body.offsetWidth;
+  kids.forEach((c,i)=>c.style.transitionDelay=(470+i*70)+'ms');requestAnimationFrame(()=>body.classList.add('go'));
+  // frasco: entra, aperta duas vezes, sai
+  bt.animate([{opacity:0,transform:'translateY(18px) scale(.7) rotate(-8deg)'},{opacity:1,transform:'none',offset:.2},{opacity:1,transform:'none',offset:.8},{opacity:0,transform:'translateY(-10px) scale(.92)'}],{duration:1750,easing:'cubic-bezier(.2,.7,.2,1)',fill:'forwards'});
+  const press=d=>SPR.tms.push(setTimeout(()=>cap.animate([{transform:'none'},{transform:'translateY(4px)'},{transform:'none'}],{duration:220,easing:'ease-out'}),d));
+  press(330);press(640);
+  // partículas
+  const P=[],t0=performance.now(),bursts=[[380,620],[690,880]];
+  const reach=Math.max(220,W-nx-10);
+  function emit(n){for(let i=0;i<n;i++){const a=(Math.random()-.5)*0.55+(two?0.05:0.18),sp=(0.35+Math.random()*0.9)*reach/700;
+    const fine=Math.random()<.45;P.push({x:nx,y:ny,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,r:fine?0.7+Math.random()*1.5:7+Math.random()*12,gr:fine?0:0.03+Math.random()*.045,
+      life:900+Math.random()*700,b:performance.now(),fine,al:fine?.7:.2+Math.random()*.14});}}
+  let last=t0;
+  function frame(now){const t=now-t0,dt=Math.min(40,now-last);last=now;
+    for(const [a,b] of bursts)if(t>=a&&t<=b)emit(two?14:11);
+    g.clearRect(0,0,W,H);
+    for(let i=P.length-1;i>=0;i--){const p=P[i],age=now-p.b,k=age/p.life;if(k>=1){P.splice(i,1);continue}
+      p.vx*=Math.pow(.9975,dt);p.vy=p.vy*Math.pow(.9975,dt)+(p.fine?0.00012:-0.00002)*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.r+=p.gr*dt;
+      const al=p.al*(k<.12?k/.12:1)*(1-k);
+      if(p.fine){g.fillStyle='rgba(150,112,64,'+al+')';g.beginPath();g.arc(p.x,p.y,p.r,0,6.283);g.fill();}
+      else{const gr=g.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r);gr.addColorStop(0,'rgba(201,160,106,'+al+')');gr.addColorStop(1,'rgba(201,160,106,0)');g.fillStyle=gr;g.beginPath();g.arc(p.x,p.y,p.r,0,6.283);g.fill();}}
+    if(t<2600||P.length)SPR.raf=requestAnimationFrame(frame);else ov.classList.remove('on');}
+  SPR.raf=requestAnimationFrame(frame);
+  SPR.tms.push(setTimeout(()=>{body.classList.remove('spray','go');kids.forEach(c=>c.style.transitionDelay='');},470+kids.length*70+1000));
+}
+
+function closeModal(){sprayStop();modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.classList.remove('lock');if(lastFocus)lastFocus.focus();}
 cards.forEach(card=>{
   card.querySelector('.ask').addEventListener('click',e=>{e.preventDefault();openModal(card);});
   card.querySelector('.photo').addEventListener('click',()=>openModal(card));
