@@ -85,3 +85,6 @@ nav a.navloja{background:#211b18;color:#e8cf9c;padding:8px 12px}nav a.navloja:ho
 .pprice .pix{font:600 10.5px Montserrat;letter-spacing:1.6px;text-transform:uppercase;color:#1f8f4e}
 .pprice .site{font:500 12px Montserrat;color:#6b5f56}
 .pprice .aviso{display:block;margin-top:6px;padding:7px 11px;background:#f6ecdf;border-left:2px solid #b18b5e;font:500 11.5px/1.4 Montserrat;color:#6b4f2e}
+
+/* loja online */
+.nlx{}@media(max-width:600px){.nlx{display:none}}

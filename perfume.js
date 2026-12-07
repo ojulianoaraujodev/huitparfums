@@ -23,7 +23,7 @@
       $('pPrice').innerHTML=precoHTML(k)+(q>0?'<span class="qty">('+q+' em estoque)</span>':'')+(AVISO_PRECO?'<span class="aviso">'+AVISO_PRECO+'</span>':'');
       if(q>0&&q<=2)$('pPrice').insertAdjacentHTML('beforeend','<span class="lastt">'+(q===1?'Última unidade':'Últimas unidades')+'</span>');
       if(q>0&&window.HuitKit){var kb=HuitKit.wideButton(k,H.nome||k,H.img||'');var ref=$('pLoja')||$('pWa');ref.after(kb);HuitKit.render();}
-      if(typeof MOSTRAR_LOJA!=='undefined'&&MOSTRAR_LOJA&&typeof LOJA_LINKS!=='undefined'&&LOJA_LINKS[k]){var lj=$('pLoja');lj.href=LOJA+LOJA_LINKS[k];lj.hidden=false;
+      if(q>0&&typeof LOJA!=='undefined'){var dl=typeof MOSTRAR_LOJA!=='undefined'&&MOSTRAR_LOJA&&typeof LOJA_LINKS!=='undefined'&&LOJA_LINKS[k];var lj=$('pLoja');lj.href=dl?LOJA+LOJA_LINKS[k]:LOJA;lj.hidden=false;
         lj.addEventListener('click',function(){track('ir_para_loja',{item_name:k,origem:'pagina'});});}
     }
   }

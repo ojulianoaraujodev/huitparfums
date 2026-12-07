@@ -24,8 +24,9 @@ var PRICE=85, ORIGINAL=129.90, PRECO_LOJA=99.90;
 var AVISO_PRECO="Últimos frascos no preço antigo. Em breve R$ 95,00.";
 var PROMO={};
 
-// LOJA ONLINE: endereço de cada perfume na loja (lojahuitparfums.shop). Perfume fora da lista fica só com o WhatsApp.
-// MOSTRAR_LOJA: true mostra o botão "Comprar no site" e o preço da loja no catálogo; false esconde tudo.
+// LOJA ONLINE (LOJA): os botões "Loja online" do catálogo levam para este endereço.
+// LOJA_LINKS: endereço de cada perfume dentro da loja (ainda os da loja antiga).
+// MOSTRAR_LOJA: true usa LOJA_LINKS no botão de cada perfume e mostra o preço da loja; false leva sempre para a página inicial da loja.
 var MOSTRAR_LOJA=false;
 var LOJA="https://www.lojahuitparfums.shop/";
 var LOJA_LINKS={
