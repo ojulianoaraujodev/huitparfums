@@ -433,6 +433,16 @@ html.cc,html.cc *{cursor:none!important}html.cc input,html.cc textarea{cursor:te
 .band{border-radius:999px;left:10px;right:10px}
 @media(max-width:700px){.last{left:50%;right:auto;bottom:8px;background:#14100e;font-size:7.5px;padding:6px 10px 6px 12px}}
 .mimg .stamp{top:9%}
+
+/* WhatsApp redondo ao lado do preço: um botão a menos no card */
+.product .price{position:relative;padding-right:56px;min-height:44px;justify-content:center}
+.consult.round{position:absolute;right:0;top:50%;transform:translateY(-50%);width:46px;height:46px!important;padding:0!important;margin:0!important;border-radius:50%!important;border:1.5px solid #b18b5e;background:#fff;color:#1f8f4e;box-shadow:0 4px 12px rgba(59,42,25,.12);transition:background .2s,color .2s,transform .2s}
+.consult.round:hover{background:#1f8f4e;border-color:#1f8f4e;color:#fff;transform:translateY(-50%) scale(1.08)}
+.consult.round svg{width:22px;height:22px}.consult.round span{display:none!important}
+.consult.round.notify{color:#9a7444}
+.product .price + .ask,.product .ask{margin-top:4px!important}
+.product .ask{height:46px!important}
+@media(max-width:700px){.product .price{padding-right:46px}.consult.round{width:40px;height:40px!important}.consult.round svg{width:19px;height:19px}.product .ask{height:42px!important}}
 </style>
 </head>
 <body>
@@ -726,7 +736,8 @@ const lojaURL=k=>(window.MOSTRAR_LOJA&&window.LOJA_LINKS&&LOJA_LINKS[k])?LOJA+LO
   cw.innerHTML=WA+(out?'<span class="lg">Avisar quando chegar</span><span class="sm">Avise-me</span>':'<span class="lg">Comprar pelo WhatsApp</span><span class="sm">Pedir agora</span>');
   cw.href='https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(out?'Olá! Quero ser avisado(a) quando o perfume Huit Parfums inspirado em '+k+' voltar ao estoque.':waMsg(k));
   cw.addEventListener('click',()=>track('generate_lead',{item_name:k,origem:out?'card_aviso':'card'}));
-  pr.after(cw);
+  cw.classList.add('round');cw.setAttribute('aria-label',out?'Avisar quando chegar pelo WhatsApp':'Comprar pelo WhatsApp');cw.title=cw.getAttribute('aria-label');
+  pr.appendChild(cw);
   if(out)return;
   if(PROMO[k]){
     card.dataset.tags+=' promo';
