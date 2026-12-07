@@ -41,3 +41,25 @@
     "offers":{"@type":"Offer","price":String((typeof PROMO!=='undefined'&&PROMO[k])||PRICE),"priceCurrency":"BRL","availability":out?"https://schema.org/OutOfStock":"https://schema.org/InStock","url":location.href,"seller":{"@type":"Organization","name":"Huit Parfums"}}};
     var sc=document.createElement('script');sc.type='application/ld+json';sc.textContent=JSON.stringify(ld);document.head.appendChild(sc);}catch(e){}
 })();
+
+// Jornada na pele: botão logo abaixo do nome, abre a evolução da fragrância (jornada.js)
+(function(){
+  var H=window.HUIT,orig=document.querySelector('.pinfo .orig'),pyr=document.querySelectorAll('.pinfo .pyr li span');
+  if(!H||!orig||pyr.length<3)return;
+  var css=document.createElement('style');
+  css.textContent='.pjor{display:inline-flex;align-items:center;gap:8px;margin:-6px 0 18px;padding:10px 18px;min-height:44px;border:1px solid #b18b5e;border-radius:999px;background:#211b18;color:#f3e3c3;font:700 11px/1 Montserrat,Arial,sans-serif;letter-spacing:1.2px;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s}.pjor svg{width:15px;height:15px;color:#d9b77c}.pjor:hover{background:#b18b5e;color:#fff}.pjor:hover svg{color:#fff}';
+  document.head.appendChild(css);
+  var b=document.createElement('button');b.type='button';b.className='pjor';
+  b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9zM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg>Ver a evolução na pele';
+  orig.after(b);
+  function fact(label){var r='';document.querySelectorAll('.pinfo .fact').forEach(function(f){var s=f.querySelector('span');if(s&&s.textContent.trim()===label)r=f.querySelector('strong').textContent;});return r;}
+  function abrir(){
+    var img=document.querySelector('#pImgBox img'),wa=document.getElementById('pWa'),out=typeof STOCK!=='undefined'&&STOCK[H.key]===0;
+    window.HuitJornada.open({key:H.key,nome:H.nome||H.key,marca:H.marca,img:img?img.src:H.img,t:pyr[0].textContent,c:pyr[1].textContent,b:pyr[2].textContent,
+      int:fact('Intensidade'),doce:(fact('Doçura').match(/●/g)||[]).length,wa:(!out&&wa&&/^https:\/\/wa\.me\//.test(wa.href))?wa.href:''});
+  }
+  b.addEventListener('click',function(){
+    if(window.HuitJornada){abrir();return;}
+    var s=document.createElement('script');s.src='/jornada.js';s.onload=abrir;document.head.appendChild(s);
+  });
+})();

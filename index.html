@@ -82,6 +82,7 @@ footer{background:#211b18;color:#eee4d9;padding:38px 7%;display:flex;justify-con
 .mclose{background:transparent;color:var(--ink)}.mpage{flex-basis:100%!important;background:transparent;color:var(--ink)}.mpage:hover{background:var(--cream)}.mclose:hover{background:var(--cream)}
 .mwa{background:#211b18;color:#fff}.mwa:hover{background:var(--gold);border-color:var(--gold)}
 .mwa.off{opacity:.55;cursor:default}
+.mjor{display:inline-flex;align-items:center;gap:8px;margin:12px 0 2px;padding:9px 16px;min-height:40px;border:1px solid var(--gold);border-radius:999px;background:#211b18;color:#f3e3c3;font:600 11px/1 Montserrat,Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s}.mjor svg{width:15px;height:15px;color:#d9b77c}.mjor:hover{background:var(--gold);color:#fff}.mjor:hover svg{color:#fff}
 .mx{position:sticky;top:0;float:right;margin:-14px -14px 0 0;width:40px;height:40px;border:0;background:transparent;font:300 28px/1 Montserrat;color:var(--ink);cursor:pointer}
 .mbox :focus-visible,.ask:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .product .photo{cursor:pointer}
@@ -527,6 +528,7 @@ d.classList.add('loading');setTimeout(function(){l.classList.add('out');d.classL
       <div class="brand" id="mBrand"></div>
       <div class="name" id="mName"></div>
       <div class="minsp" id="mInsp"></div>
+      <button class="mjor" id="mJor" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9zM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg>Ver a evolução na pele</button>
       <p class="mdesc" id="mDesc"></p>
       <p class="mh">Pirâmide olfativa</p>
       <ul class="pyr" id="mPyr"></ul>
@@ -546,6 +548,7 @@ d.classList.add('loading');setTimeout(function(){l.classList.add('out');d.classL
 <footer><a class="footlogo" href="/" aria-label="Huit Parfums, página inicial"><img src="/img/logo-huit.png" alt="Huit Parfums" loading="lazy" width="400" height="232"></a><div class="footnote">SEU PERFUME, SUA PRIMEIRA IMPRESSÃO.</div><a class="footloja" href="https://www.lojahuitparfums.shop/" target="_blank" rel="noopener">Loja online: lojahuitparfums.shop</a><div class="footnote">© 2026 Huit Parfums</div></footer>
 <script src="/dados.js"></script>
 <script src="/kit.js"></script>
+<script src="/jornada.js" defer></script>
 <script>
 // Se o servidor da foto bloquear acesso externo, mostra uma arte de reserva elegante no lugar do ícone quebrado.
 document.querySelectorAll('.photo img').forEach(img=>{
@@ -819,7 +822,8 @@ cards.forEach(card=>{
   card.querySelector('.photo').addEventListener('click',()=>openModal(card));
 });
 $('mLoja').addEventListener('click',()=>track('ir_para_loja',{item_name:currentKey,origem:'modal'}));
-$('mClose').addEventListener('click',closeModal);$('mX').addEventListener('click',closeModal);
+$('mClose').addEventListener('click',closeModal);
+$('mJor').addEventListener('click',()=>{if(!currentKey||!window.HuitJornada)return;const d=D[currentKey]||{};HuitJornada.open({key:currentKey,nome:$('mName').textContent,marca:currentCard.dataset.brand,img:$('mImg').src,t:d.t,c:d.c,b:d.b,int:d.int,doce:d.doce,wa:isOut(currentKey)||!waOk?'':$('mWa').href});});$('mX').addEventListener('click',closeModal);
 modal.addEventListener('click',e=>{if(e.target===modal)closeModal();});
 $('mWa').addEventListener('click',e=>{
   if(!waOk){e.preventDefault();return;}
