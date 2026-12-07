@@ -7,7 +7,7 @@
 <meta name="description" content="Catálogo Huit Parfums: perfumes inspirados em grandes clássicos da perfumaria, Eau de Parfum 50ml. Veja notas, preços e estoque e peça pelo WhatsApp.">
 <title>Catálogo Huit Parfums | Perfumes Inspirados Eau de Parfum 50ml</title>
 <link rel="canonical" href="https://catalogohuitparfums.shop/">
-<link rel="preload" as="image" href="/img/hero-huit.webp" fetchpriority="high">
+<link rel="preload" as="image" href="/img/vitrine/frasco-1.webp">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Huit Parfums">
 <meta property="og:title" content="Catálogo Huit Parfums | Perfumes inspirados Eau de Parfum 50ml">
@@ -26,7 +26,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--ink:#211b18;--muted:#756b64;--gold:#b18b5e;--cream:#f7f3ee;--paper:#fffdfa}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Montserrat,Arial,sans-serif}
@@ -432,19 +432,75 @@ d.classList.add('loading');setTimeout(function(){l.classList.add('out');d.classL
   <nav><a href="#femininos">Femininos</a><a href="#masculinos">Masculinos</a><a class="nvx" href="#sobre">Nossa essência</a><a class="navloja" href="https://www.lojahuitparfums.shop/" target="_blank" rel="noopener">Loja<span class="nlx"> online</span></a></nav>
 </header>
 </div>
-<section class="hero">
-  <div class="hero-media" aria-hidden="true"><div class="hero-img"></div><div class="hero-light"></div></div>
-  <div class="hero-shade" aria-hidden="true"></div>
-  <canvas class="hero-dust" aria-hidden="true"></canvas>
-  <div class="hero-inner">
-    <div class="eyebrow">Catálogo Huit Parfums</div>
-    <h1><span class="ln"><span>Seu perfume,</span></span><span class="ln"><span class="gold">sua primeira impressão.</span></span></h1>
-    <p>Fragrâncias marcantes para transformar momentos em memórias. Descubra a seleção Huit Parfums e encontre o aroma que combina com você.</p>
-    <a class="cta" href="#femininos">Linha feminina</a> <a class="cta" href="#masculinos" style="margin-left:8px">Linha masculina</a>
-    <a class="cta cta-loja" href="https://www.lojahuitparfums.shop/" target="_blank" rel="noopener">Comprar na loja online <span aria-hidden="true">→</span></a>
-    <button type="button" class="qz-link qz-open"><span class="qz-ic">✦</span><span class="qz-tx"><small>Não sabe qual escolher?</small>Descubra seu perfume ideal</span><span class="qz-ar">→</span></button>
+<section class="vt" id="vitrine" aria-roledescription="carrossel" aria-label="Destaques do dia">
+<style>
+.vt{--vt-a:#0d0a08;--vt-b:#3b2b16;--vt-c:#d9b77c;position:relative;min-height:clamp(600px,calc(100svh - 110px),880px);overflow:hidden;background:radial-gradient(70% 70% at 55% 45%,var(--vt-b) 0%,var(--vt-a) 70%);transition:background 1s ease;isolation:isolate;touch-action:pan-y;user-select:none;-webkit-user-select:none;color:#f6efe3;font-family:Montserrat,Arial,sans-serif}
+.vt::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 100%,#0006,transparent 60%),repeating-radial-gradient(circle at 55% 62%,#ffffff07 0 1px,transparent 1px 46px);pointer-events:none;z-index:0}
+.vt button{font:inherit;color:inherit;cursor:pointer}.vt a:focus-visible,.vt button:focus-visible{outline:2px solid var(--vt-c);outline-offset:3px}
+.vt-word{position:absolute;left:0;right:0;top:9%;z-index:1;text-align:center;font-family:Anton,Impact,sans-serif;line-height:1.05;white-space:nowrap;pointer-events:none}
+.vt-word span{display:inline-block;background:linear-gradient(180deg,var(--vt-c) 0%,color-mix(in srgb,var(--vt-c) 40%,transparent) 62%,transparent 96%);-webkit-background-clip:text;background-clip:text;color:transparent;transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .6s}
+.vt-word span.out{transform:translateY(-40%);opacity:0}.vt-word span.in{transform:translateY(40%);opacity:0}
+.vt-fx{position:absolute;inset:0;z-index:2;pointer-events:none}
+.vt-ing{position:absolute;transform:translate(-50%,-50%);transition:opacity .8s,translate .9s cubic-bezier(.2,.8,.2,1),scale .9s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 12px 14px #0007)}
+.vt-ing svg{display:block;width:100%;height:auto;animation:vtfl 6s ease-in-out infinite}.vt-ing.hide{opacity:0;scale:.3}
+@keyframes vtfl{50%{transform:translateY(-12px) rotate(6deg)}}
+.vt-tray{position:absolute;left:50%;top:78%;width:min(78vw,860px);aspect-ratio:5/1;transform:translate(-50%,-50%);z-index:3;border-radius:50%;background:radial-gradient(60% 60% at 50% 40%,#2a2520,#0d0b09 70%);box-shadow:0 0 0 2px color-mix(in srgb,var(--vt-c) 70%,transparent),0 30px 60px #000c,inset 0 10px 30px #ffffff12}
+.vt-tray::before{content:"";position:absolute;inset:10% 6%;border-radius:50%;border:1px solid #ffffff14}
+.vt-btls{position:absolute;inset:0;z-index:4}
+.vt-btl{position:absolute;left:50%;top:78%;height:min(56vh,500px);aspect-ratio:333/679;transform-origin:50% 100%;transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity .8s,filter .8s;cursor:pointer}
+.vt-btl img{height:100%;width:100%;display:block;pointer-events:none;filter:drop-shadow(0 24px 22px #000a)}
+.vt-btl[data-pos="0"]{transform:translate(-50%,-94%);z-index:3}
+.vt-btl[data-pos="-1"]{transform:translate(-50%,-90%) translateX(-34vw) scale(.42);opacity:.75;filter:brightness(.7);z-index:2}
+.vt-btl[data-pos="1"]{transform:translate(-50%,-90%) translateX(34vw) scale(.42);opacity:.75;filter:brightness(.7);z-index:2}
+.vt-btl[data-pos="2"],.vt-btl[data-pos="-2"]{transform:translate(-50%,-90%) scale(.3);opacity:0;z-index:1;pointer-events:none}
+.vt-btl[data-pos="0"] img{animation:vtbob 5s ease-in-out infinite}@keyframes vtbob{50%{transform:translateY(-10px)}}
+@media(min-width:1100px){.vt-btl[data-pos="-1"]{transform:translate(-50%,-90%) translateX(-330px) scale(.42)}.vt-btl[data-pos="1"]{transform:translate(-50%,-90%) translateX(330px) scale(.42)}}
+.vt-copy{position:absolute;left:max(4vw,16px);bottom:108px;z-index:6;width:min(380px,40vw)}
+.vt-copy>*{transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1)}.vt-copy.swap>*{opacity:0;transform:translateY(14px)}
+.vt-kick{font-size:10.5px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--vt-c)}
+.vt-name{font:700 clamp(34px,4vw,50px)/1 "Cormorant Garamond",Georgia,serif;margin:6px 0 4px;text-wrap:balance;color:#f6efe3}
+.vt-orig{font-size:12.5px;color:#d8cdbb;margin:0 0 12px}
+.vt-desc{margin:0 0 16px;color:#efe6d6;font-size:14px;line-height:1.6}
+.vt-price{display:flex;align-items:baseline;gap:10px;margin-bottom:14px;white-space:nowrap}
+.vt-price s{color:#cbbfab;font-size:13px}.vt-price b{font:700 28px/1 "Cormorant Garamond",serif}.vt-price small{font-size:11px;color:#d8cdbb}
+.vt-acts{display:flex;flex-wrap:wrap;gap:10px}
+.vt .vt-btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;text-decoration:none;border:1px solid var(--vt-c);color:#f6efe3;background:#0005;backdrop-filter:blur(6px)}
+.vt .vt-btn.fill{background:var(--vt-c);color:#16110b}
+.vt-side{position:absolute;right:max(4vw,16px);top:22%;z-index:6;width:200px;display:grid;gap:14px;transition:opacity .5s}.vt-side.swap{opacity:0}
+.vt-side div{border-left:1px solid color-mix(in srgb,var(--vt-c) 60%,transparent);padding-left:12px}
+.vt-side span{display:block;font-size:10px;font-weight:600;letter-spacing:1.6px;text-transform:uppercase;color:var(--vt-c)}
+.vt-side p{margin:2px 0 0;font-size:13px;color:#efe6d6;line-height:1.45}
+.vt-pager{position:absolute;left:0;right:0;bottom:24px;z-index:7;display:flex;align-items:center;justify-content:center;gap:18px;padding:0 16px}
+.vt-arr{width:46px;height:46px;border-radius:50%;border:1px solid color-mix(in srgb,var(--vt-c) 70%,transparent);background:#0004;display:grid;place-items:center}.vt-arr svg{width:18px;height:18px}
+.vt-count{font-size:12px;font-weight:600;letter-spacing:2px;display:flex;align-items:center;gap:12px;white-space:nowrap}
+.vt-bar{width:120px;height:2px;background:#ffffff26;border-radius:2px;overflow:hidden}.vt-bar i{display:block;height:100%;width:0;background:var(--vt-c)}
+.vt-bar i.run{animation:vtprog linear forwards}@keyframes vtprog{to{width:100%}}
+.vt-tag{position:absolute;left:max(4vw,16px);bottom:32px;z-index:7;font-size:10px;font-weight:600;letter-spacing:1.8px;text-transform:uppercase;color:#d8cdbb}
+@media(max-width:900px){.vt-side,.vt-tag{display:none}.vt-word{top:6%}.vt-btl{top:58%;height:min(38vh,360px)}.vt-tray{top:58%;width:92vw}
+ .vt-btl[data-pos="-1"]{transform:translate(-50%,-90%) translateX(-40vw) scale(.38)}.vt-btl[data-pos="1"]{transform:translate(-50%,-90%) translateX(40vw) scale(.38)}
+ .vt-copy{left:16px;right:16px;width:auto;bottom:88px;text-align:center}.vt-desc{display:none}.vt-acts,.vt-price{justify-content:center}.vt-name{font-size:32px}}
+@media(max-width:900px) and (max-height:760px){.vt-orig{display:none}}
+@media(prefers-reduced-motion:reduce){.vt *{animation:none!important;transition:none!important}}
+</style>
+  <div class="vt-word" aria-hidden="true"><span></span></div>
+  <div class="vt-fx" aria-hidden="true"></div>
+  <div class="vt-tray" aria-hidden="true"></div>
+  <div class="vt-btls"></div>
+  <div class="vt-copy">
+    <div class="vt-kick">Destaques do dia · Inspirado em</div>
+    <h1 class="vt-name">Seu perfume, sua primeira impressão</h1>
+    <p class="vt-orig"></p>
+    <p class="vt-desc"></p>
+    <div class="vt-price"></div>
+    <div class="vt-acts"><a class="vt-btn fill vt-buy" href="#" target="_blank" rel="noopener">Comprar</a><button type="button" class="vt-btn vt-more">Ver perfume</button></div>
   </div>
-  <a class="scroll-cue" href="#colecao" aria-label="Ver a coleção"><span>Role</span><i></i></a>
+  <div class="vt-side"></div>
+  <div class="vt-tag">Arraste para explorar</div>
+  <div class="vt-pager">
+    <button type="button" class="vt-arr vt-prev" aria-label="Perfume anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="vt-count"><span class="vt-cur">01</span><span class="vt-bar"><i></i></span><span class="vt-tot">04</span></div>
+    <button type="button" class="vt-arr vt-next" aria-label="Próximo perfume"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
 </section>
 <div class="marquee" aria-hidden="true"><div class="mq-track"><span>Eau de Parfum 50ml</span><b>✦</b><span>Inspirado nos grandes perfumes</span><b>✦</b><span>Alta fixação</span><b>✦</b><span>Frete grátis a partir de 3 frascos</span><b>✦</b><span>Seu perfume, sua primeira impressão</span><b>✦</b><span>Eau de Parfum 50ml</span><b>✦</b><span>Inspirado nos grandes perfumes</span><b>✦</b><span>Alta fixação</span><b>✦</b><span>Frete grátis a partir de 3 frascos</span><b>✦</b><span>Seu perfume, sua primeira impressão</span><b>✦</b></div></div>
 <section class="qz-cta" aria-label="Teste de perfume">
@@ -549,6 +605,7 @@ d.classList.add('loading');setTimeout(function(){l.classList.add('out');d.classL
 <script src="/dados.js"></script>
 <script src="/kit.js"></script>
 <script src="/jornada.js" defer></script>
+<script src="/vitrine.js" defer></script>
 <script>
 // Se o servidor da foto bloquear acesso externo, mostra uma arte de reserva elegante no lugar do ícone quebrado.
 document.querySelectorAll('.photo img').forEach(img=>{
@@ -992,7 +1049,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.con
   function frame(){
     sy=scrollY;var hh=hero?hero.offsetHeight:1;
     if(prog){var max=document.documentElement.scrollHeight-innerHeight;prog.style.transform='scaleX('+(max>0?sy/max:0)+')';}
-    if(!reduce&&hero&&sy<hh*1.2){
+    if(!reduce&&hero&&media&&inner&&sy<hh*1.2){
       cx+=(mx-cx)*.06;cy+=(my-cy)*.06;
       media.style.transform='translate3d('+(cx*-18)+'px,'+(sy*.28+cy*-12)+'px,0)';
       inner.style.transform='translate3d(0,'+(sy*.12)+'px,0)';inner.style.opacity=Math.max(0,1-sy/(hh*.85));
