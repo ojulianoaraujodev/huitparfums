@@ -52,6 +52,9 @@
     for(var j=0;j<2;j++){if(ms.length>j)pick.push(ms[(day*2+j)%ms.length]);if(fs.length>j)pick.push(fs[(day*2+j)%fs.length]);}
   }
   if(!pick.length){root.hidden=true;return;}
+  // Frasco do perfume original (recortado das fotos do catálogo), aparece ao lado do Huit em destaque
+  var INSP_OK=["212-heroes", "212-vip", "212-vip-rose-i-love-ny", "acqua-di-gio", "acqua-di-gio-parfum", "amo-ferragamo", "armani-code", "atheeri-lattafa", "baccarat-540-extrait", "black-xs", "boss-bottled", "boss-in-motion", "chloe", "euphoria-ck", "ferrari-black", "her-code", "invictus-absolu", "invictus-elixir", "j-adore-dior", "k", "l-eau-d-issey-fem", "l-eau-d-issey-masc", "le-male-elixir", "light-blue-fem", "lily-o-boticario", "man-in-black", "myself", "narciso-for-her", "one-million", "prada-l-homme", "pure-xs", "sauvage", "scandal-absolu", "vibrato", "vip-black"];
+  function slug(k){return norm(k).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');}
   var P=pick.map(info);
 
   // Desenhos das notas
@@ -117,6 +120,10 @@
     },380);
     $('.vt-cur').textContent=String(i+1).padStart(2,'0');
     var pg=$('.vt-bar i');pg.classList.remove('run');void pg.offsetWidth;if(!reduce){pg.style.animationDuration=DUR+'ms';pg.classList.add('run');}
+    var fg=$('.vt-insp'),sl=slug(p.k);fg.classList.remove('on');root.classList.remove('insp-on');clearTimeout(show.it);
+    if(INSP_OK.indexOf(sl)>=0)show.it=setTimeout(function(){var im=fg.querySelector('img');
+      var go=function(){fg.querySelector('b').textContent=p.nome;fg.querySelector('span').textContent=p.br;fg.classList.add('on');root.classList.add('insp-on');};
+      im.onload=go;im.alt=p.nome+' ('+p.br+'), perfume que inspirou a fragrância Huit';im.src='/img/vitrine/insp/'+sl+'.webp';if(im.complete&&im.naturalWidth)go();},850);
     clearTimeout(timer);if(!reduce&&visible)timer=setTimeout(function(){show(i+1);},DUR);
   }
   function openCard(){var p=P[i];if(typeof openModal==='function'){openModal(p.card);track('vitrine_ver',{item_name:p.k});}}
