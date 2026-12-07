@@ -37,6 +37,10 @@ def page_slug(name, brand):
     return "inspirado-em-" + (a if b in a else a + "-" + b)
 
 
+import subprocess, sys
+# fotos leves (WebP) antes de ler o index: novas fotos .jpg ganham versão .webp
+subprocess.run([sys.executable, os.path.join(ROOT, "tools", "otimizar_imagens.py")], check=True)
+
 s = open(IDX, encoding="utf-8").read()
 
 # ---------- 1. fotos embutidas -> /img ----------
@@ -233,6 +237,12 @@ def img_of(p):
     return p["img"] or "/img/huit-sem-foto.svg"
 
 
+def og_img_of(img):
+    """Prévias de link (WhatsApp, Facebook) usam a foto .jpg, que todo app lê."""
+    jpg = re.sub(r"\.webp$", ".jpg", img)
+    return jpg if os.path.exists(os.path.join(ROOT, jpg.lstrip("/"))) else img
+
+
 def card(p):
     return ('<a class="card" href="%s"><div class="ph"><img loading="lazy" src="%s" alt="Huit Parfums inspirado em %s (%s)"></div>'
             '<div class="ci"><span class="ins">Inspirado em</span><strong>%s</strong><span class="br">%s</span><span class="ty">%s</span></div></a>'
@@ -254,7 +264,7 @@ def doc(title, desc, canon, og_img, body, extra_head=""):
             '<meta property="og:type" content="website"><meta property="og:site_name" content="Huit Parfums">'
             '<meta property="og:title" content="%s"><meta property="og:description" content="%s">'
             '<meta property="og:url" content="%s"><meta property="og:image" content="%s">\n%s\n%s\n%s\n</head>\n<body>\n%s\n</body>\n</html>\n'
-            ) % (esc(title), esc(desc), canon, esc(title), esc(desc), canon, SITE + og_img, GA, CSS_LINK, extra_head, body)
+            ) % (esc(title), esc(desc), canon, esc(title), esc(desc), canon, SITE + og_img_of(og_img), GA, CSS_LINK, extra_head, body)
 
 
 for p in prods:
