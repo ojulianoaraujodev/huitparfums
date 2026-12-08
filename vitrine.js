@@ -57,7 +57,7 @@
   }
   if(!pick.length){root.hidden=true;return;}
   // Frasco do perfume original (recortado das fotos do catálogo), aparece ao lado do Huit em destaque
-  var INSP_OK=["212-heroes", "212-vip", "212-vip-rose-i-love-ny", "acqua-di-gio", "acqua-di-gio-parfum", "amo-ferragamo", "armani-code", "atheeri-lattafa", "baccarat-540-extrait", "black-xs", "boss-bottled", "boss-in-motion", "chloe", "euphoria-ck", "ferrari-black", "her-code", "invictus-absolu", "invictus-elixir", "j-adore-dior", "k", "l-eau-d-issey-fem", "l-eau-d-issey-masc", "le-male-elixir", "light-blue-fem", "lily-o-boticario", "man-in-black", "myself", "narciso-for-her", "one-million", "prada-l-homme", "pure-xs", "sauvage", "scandal-absolu", "vibrato", "vip-black"];
+  var INSP_OK=["212-heroes", "212-heroes-fem", "212-men", "212-vip", "212-vip-rose-i-love-ny", "acqua-di-gio", "acqua-di-gio-parfum", "acqua-di-gioia", "amo-ferragamo", "armani-code", "atheeri-lattafa", "baccarat-540-extrait", "black-xs", "bleu-de-chanel", "born-in-roma-uomo", "boss-bottled", "boss-in-motion", "chloe", "eros", "euphoria-ck", "fame-rabanne", "ferrari-black", "good-girl", "her-code", "invictus-absolu", "invictus-elixir", "j-adore-dior", "k", "l-eau-d-issey-fem", "l-eau-d-issey-masc", "la-vie-est-belle", "le-male-elixir", "libre", "light-blue-fem", "light-blue-masc", "lily-o-boticario", "man-in-black", "myself", "narciso-for-her", "one-million", "paradoxe", "polo-blue-gold-blend", "prada-l-homme", "pure-malt", "pure-xs", "sauvage", "scandal-absolu", "scandal-le-parfum", "stronger-with-you-absolutely", "vibrato", "vip-black"];
   function slug(k){return norm(k).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');}
   var P=pick.map(info);
 
