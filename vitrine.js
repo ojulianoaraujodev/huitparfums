@@ -108,7 +108,7 @@
     var fg=$('.vt-insp'),sl=slug(p.k);fg.classList.remove('on');root.classList.remove('insp-on');clearTimeout(show.it);
     if(INSP_OK.indexOf(sl)>=0)show.it=setTimeout(function(){var im=fg.querySelector('img');
       var go=function(){fg.querySelector('b').textContent=p.nome;fg.querySelector('span').textContent=p.br;fg.classList.add('on');root.classList.add('insp-on');};
-      im.onload=go;im.alt=p.nome+' ('+p.br+'), perfume que inspirou a fragrância Huit';im.src='/img/vitrine/insp/'+sl+'.webp';if(im.complete&&im.naturalWidth)go();},850);
+      im.onload=go;im.alt=p.nome+' ('+p.br+'), perfume que inspirou a fragrância Huit';im.src='/img/vitrine/insp/'+sl+'.webp?v=2';if(im.complete&&im.naturalWidth)go();},850);
     clearTimeout(timer);if(!reduce&&visible)timer=setTimeout(function(){show(i+1);},DUR);
   }
   function openCard(){var p=P[i];if(typeof openModal==='function'){openModal(p.card);track('vitrine_ver',{item_name:p.k});}}
