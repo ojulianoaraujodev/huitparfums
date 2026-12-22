@@ -2,10 +2,10 @@
 // Edite aqui o estoque, os preços e as promoções. Vale para o catálogo e para as páginas de cada perfume.
 
 // ESTOQUE: altere os números. Com 0, o perfume aparece esmaecido com a tarja "Sem estoque".
-var STOCK={"212 Heroes":5,"Acqua di Giò":2,"Acqua di Giò Parfum":1,"Armani Code":1,"Black XS":3,"Boss Bottled":2,"Boss in Motion":3,"K":3,"Ferrari Black":2,"Invictus Elixir":6,"Invictus Absolu":6,"Le Male Elixir":8,"Man in Black":1,"L'Eau d'Issey Masc":3,"MySelf":4,"Prada L'Homme":2,"Pure XS":4,"Sauvage":3,"Scandal Absolu":4,"Eros":0,"Vibrato":3,"Vip Black":3,"212 Men":0,"Polo Blue Gold Blend":0,"Born in Roma Uomo":0,"Bleu de Chanel":0,"Stronger With You Absolutely":0,"Pure Malt":0,"Light Blue Masc":0,"One Million":1,"Torino 21":1,"212 VIP":1,"Amo Ferragamo":6,"Atheeri Lattafa":5,"Baccarat 540 Extrait":4,"Chloé":1,"Euphoria CK":1,"J'adore Dior":2,"Light Blue Fem":2,"L'Eau d'Issey Fem":3,"Narciso For Her":4,"Libre":0,"Acqua di Gioia":0,"Lily O Boticário":4,"Fame Rabanne":0,"212 Heroes Fem":0,"Good Girl":0,"Scandal Le Parfum":0,"212 VIP Rosé I Love NY":4,"La Vie Est Belle":0,"Paradoxe":0,"Her Code":3,"Olympea":2};
+var STOCK={"212 Heroes":0,"Acqua di Giò":0,"Acqua di Giò Parfum":0,"Armani Code":0,"Black XS":0,"Boss Bottled":0,"Boss in Motion":0,"K":0,"Ferrari Black":0,"Invictus Elixir":0,"Invictus Absolu":0,"Le Male Elixir":0,"Man in Black":0,"L'Eau d'Issey Masc":0,"MySelf":0,"Prada L'Homme":0,"Pure XS":0,"Sauvage":0,"Scandal Absolu":0,"Eros":0,"Vibrato":0,"Vip Black":0,"212 Men":0,"Polo Blue Gold Blend":0,"Born in Roma Uomo":0,"Bleu de Chanel":0,"Stronger With You Absolutely":0,"Pure Malt":0,"Light Blue Masc":0,"One Million":0,"Torino 21":1,"212 VIP":0,"Amo Ferragamo":0,"Atheeri Lattafa":0,"Baccarat 540 Extrait":0,"Chloé":0,"Euphoria CK":0,"J'adore Dior":0,"Light Blue Fem":0,"L'Eau d'Issey Fem":0,"Narciso For Her":0,"Libre":0,"Acqua di Gioia":0,"Lily O Boticário":0,"Fame Rabanne":0,"212 Heroes Fem":0,"Good Girl":0,"Scandal Le Parfum":0,"212 VIP Rosé I Love NY":0,"La Vie Est Belle":0,"Paradoxe":0,"Her Code":0,"Olympea":2};
 
 // Em falta, mas já em produção (tarja diferente)
-var PRODUCING=new Set(["212 Men"]);
+var PRODUCING=new Set([]);
 
 // PREÇOS: PRICE é o valor no Pix pelo WhatsApp, ORIGINAL é o valor riscado e PRECO_LOJA é o valor na loja online.
 var PRICE=85, ORIGINAL=129.90, PRECO_LOJA=99.90;
