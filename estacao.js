@@ -27,10 +27,10 @@
   var CORES = {
     outono: ['#c8742c', '#a8502a', '#d9a441', '#8c3b1f', '#b9862f'],
     primavera: ['#f3c1cf', '#eab0c2', '#f7d9e1', '#e9a3b8'],
-    inverno: ['#ffffff', '#eef3f8', '#dfe8f1'],
+    inverno: ['#ffffff', '#e3ecf5', '#cfdce9'],
     verao: ['#f6dfa6', '#e8c27a', '#fff1c9', '#d9a95a']
   };
-  var QTD = { outono: 16, primavera: 18, inverno: 38, verao: 30 }[est];
+  var QTD = { outono: 16, primavera: 18, inverno: 52, verao: 30 }[est];
   if (mobile) QTD = Math.round(QTD * 0.55);
   var cores = CORES[est], P = [];
 
@@ -47,7 +47,7 @@
       p.s = rnd(1.2, 3.2); p.vy = rnd(-0.35, -0.12); p.vx = rnd(-0.15, 0.15);
     } else {
       p.y = inicio ? rnd(-H, H) : rnd(-60, -10);
-      if (est === 'inverno') { p.s = rnd(1.4, 3.6); p.vy = rnd(0.35, 0.9); p.vx = rnd(-0.2, 0.2); }
+      if (est === 'inverno') { p.cristal = Math.random() < 0.25; p.s = p.cristal ? rnd(5, 9) : rnd(2, 4.4); p.vy = rnd(0.35, 0.9); p.vx = rnd(-0.2, 0.2); }
       else if (est === 'outono') { p.s = rnd(7, 13); p.vy = rnd(0.6, 1.3); p.vx = rnd(-0.3, 0.4); }
       else { p.s = rnd(5, 9); p.vy = rnd(0.5, 1.1); p.vx = rnd(-0.2, 0.5); }
     }
@@ -78,9 +78,21 @@
     ctx.restore();
   }
   function floco(p) {
-    ctx.globalAlpha = 0.9;
+    if (p.cristal) {
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r);
+      ctx.globalAlpha = 0.95; ctx.strokeStyle = '#a9bfd6'; ctx.lineWidth = 1.4; ctx.lineCap = 'round';
+      ctx.shadowColor = 'rgba(60,85,115,.45)'; ctx.shadowBlur = 3;
+      for (var k = 0; k < 6; k++) {
+        ctx.rotate(Math.PI / 3);
+        ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -p.s);
+        ctx.moveTo(0, -p.s * 0.55); ctx.lineTo(p.s * 0.28, -p.s * 0.8);
+        ctx.moveTo(0, -p.s * 0.55); ctx.lineTo(-p.s * 0.28, -p.s * 0.8); ctx.stroke();
+      }
+      ctx.restore(); ctx.shadowBlur = 0; return;
+    }
+    ctx.globalAlpha = 0.95;
     ctx.fillStyle = p.c;
-    ctx.shadowColor = 'rgba(90,110,130,.55)'; ctx.shadowBlur = 3;
+    ctx.shadowColor = 'rgba(60,85,115,.7)'; ctx.shadowBlur = 4;
     ctx.beginPath(); ctx.arc(p.x, p.y, p.s, 0, Math.PI * 2); ctx.fill();
     ctx.shadowBlur = 0;
   }
