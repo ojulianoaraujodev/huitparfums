@@ -62,7 +62,7 @@
   var P=pick.map(info);
 
   var $=function(s){return root.querySelector(s);};
-  $('.vt-btls').innerHTML=P.map(function(p,n){return '<div class="vt-btl" data-n="'+n+'"><img src="/img/vitrine/frasco-'+p.bt+'.webp" alt="Huit Parfums inspirado em '+esc(p.nome)+'" draggable="false" width="333" height="679"'+(n?' loading="lazy"':' fetchpriority="high"')+'></div>';}).join('');
+  $('.vt-btls').innerHTML=P.map(function(p,n){return '<div class="vt-btl" data-n="'+n+'"><img src="/img/vitrine/frasco-'+p.bt+'.webp" alt="Huit Parfums inspirado em '+esc(p.nome)+'" draggable="false" width="333" height="679"'+(n?' decoding="async"':' fetchpriority="high"')+'></div>';}).join('');
   $('.vt-tot').textContent=String(P.length).padStart(2,'0');
   var btls=[].slice.call(root.querySelectorAll('.vt-btl')),i=0,timer=0,DUR=6500,word=$('.vt-word span');
 
@@ -84,7 +84,12 @@
   function show(n){
     i=(n+P.length)%P.length;var p=P[i];
     root.style.setProperty('--vt-a',p.a);root.style.setProperty('--vt-b',p.b);root.style.setProperty('--vt-c',p.c);
-    btls.forEach(function(b,k){var d=k-i;if(d>P.length/2)d-=P.length;if(d<-P.length/2)d+=P.length;b.dataset.pos=Math.max(-2,Math.min(2,d));});
+    btls.forEach(function(b,k){var d=k-i;if(d>P.length/2)d-=P.length;if(d<-P.length/2)d+=P.length;d=Math.max(-2,Math.min(2,d));
+      var o=b.dataset.pos===undefined?d:+b.dataset.pos;clearTimeout(b._t);
+      if(o*d<0&&Math.abs(d-o)>=3){/* troca de lado: sai por um lado e reaparece pelo outro, sem atravessar a tela */
+        if(Math.abs(o)===2){b.style.transition='none';b.dataset.pos=Math.sign(d)*2;void b.offsetWidth;b.style.transition='';b.dataset.pos=d;}
+        else{b.dataset.pos=Math.sign(o)*2;b._t=setTimeout(function(){b.style.transition='none';b.dataset.pos=d;void b.offsetWidth;b.style.transition='';},900);}
+      }else b.dataset.pos=d;});
     if(word.textContent){word.classList.add('out');setTimeout(function(){word.textContent=p.word;fit();word.classList.remove('out');word.classList.add('in');void word.offsetWidth;word.classList.remove('in');},380);}
     else{word.textContent=p.word;fit();}
     var fx=$('.vt-fx'),ff=$('.vt-fxf'),H=ingHTML(p),nu=[];
