@@ -418,6 +418,9 @@ html.cc,html.cc *{cursor:none!important}html.cc input,html.cc textarea{cursor:te
 .footloja{display:inline-block;margin:6px 0;font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:#b18b5e;text-decoration:none;border-bottom:1px solid rgba(177,139,94,.4)}
 @media(max-width:700px){.nvx{display:none}.nlx{display:none}}
 @media(max-width:700px){.filters{flex-wrap:nowrap;gap:5px;width:100%}.filter{flex:1 1 auto;white-space:nowrap;padding:10px 4px;font-size:9px!important;letter-spacing:.6px;text-align:center;min-width:0}}
+/* vitrine: no celular só o frasco do centro (sem frascos anterior/posterior cortados); no desktop evita filtro duplo que o Safari renderiza pela metade */
+@media(max-width:900px){.vt .vt-btl[data-pos="-1"],.vt .vt-btl[data-pos="1"]{opacity:0;pointer-events:none}}
+.vt-btl[data-pos="-1"] img,.vt-btl[data-pos="1"] img{filter:none}.vt-btl{-webkit-backface-visibility:hidden;backface-visibility:hidden;will-change:transform,opacity}
 nav{align-items:center}nav a{display:inline-flex;align-items:center;justify-content:center;min-height:36px;line-height:1;box-sizing:border-box}nav a.navloja{padding:0 14px}
 @media(max-width:430px){.hero .cta.cta-loja{display:block;text-align:center;margin-top:12px}}
 
