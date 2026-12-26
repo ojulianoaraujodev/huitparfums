@@ -60,15 +60,15 @@
     if(l){render();if(typeof track==='function')track('ver_lista_rapida',{});}
     if(scroll)colecao.scrollIntoView({behavior:'smooth'})}
 
-  vm.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;setMode(b.dataset.m,false);
+  vm.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.m==='lite'){location.href='/lista/';return}setMode(b.dataset.m,false);
     try{history.replaceState(null,'',b.dataset.m==='lite'?'?lista':location.pathname+location.hash)}catch(x){}});
   search.addEventListener('input',function(){if(mode==='lite')render()});
   lite.querySelector('#liteOut').addEventListener('change',function(e){showOut=e.target.checked;render()});
-  lite.querySelector('#liteCp').addEventListener('click',function(e){var u=location.origin+'/?lista',b=e.target;
+  lite.querySelector('#liteCp').addEventListener('click',function(e){var u=location.origin+'/lista/',b=e.target;
     var ok=function(){b.textContent='Link copiado';setTimeout(function(){b.textContent='Copiar link da lista'},2200)};
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(ok,function(){window.prompt('Copie o link:',u)});else window.prompt('Copie o link:',u)});
   body.addEventListener('click',function(e){var a=e.target.closest('a.lw');if(a&&typeof track==='function')track('generate_lead',{item_name:a.dataset.k,origem:a.dataset.o==='1'?'lista_aviso':'lista'})});
   document.querySelectorAll('a[href="#masculinos"],a[href="#femininos"]').forEach(function(a){a.addEventListener('click',function(){if(mode==='lite')setMode('full',false)},true)});
   window.addEventListener('hashchange',function(){if(mode==='lite'&&(location.hash==='#masculinos'||location.hash==='#femininos'))setMode('full',false)});
-  if(/[?&]lista(=|&|$)/.test(location.search)||location.hash==='#lista')setMode('lite',false);
+  if(/[?&]lista(=|&|$)/.test(location.search)||location.hash==='#lista')location.replace('/lista/');
 })();
