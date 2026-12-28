@@ -38,7 +38,7 @@
 
   var CORES = {
     outono: ['#c8742c', '#a8502a', '#d9a441', '#8c3b1f', '#b9862f', '#e0b04f'],
-    primavera: ['#f3c1cf', '#eab0c2', '#f7d9e1', '#e9a3b8', '#fbe7ec'],
+    primavera: ['#f3c1cf', '#eab0c2', '#f7d9e1', '#e9a3b8', '#fbe7ec', '#f9d77e', '#c9b3ec', '#f4a38c', '#b9dcf2', '#fbf7f0', '#f58fb1', '#d6efb8'],
     inverno: ['#ffffff', '#eef4fa', '#dbe6f1'],
     verao: ['#fff1c9', '#f6dfa6', '#e8c27a', '#ffd98a']
   };
@@ -72,7 +72,7 @@
       p.y = inicio ? rnd(-H, H) : rnd(-60, -10);
       if (est === 'inverno') { p.cristal = Math.random() < 0.22; p.s = (p.cristal ? rnd(6, 11) : rnd(2.2, 4.8)) * p.z; p.vy = rnd(0.4, 1) * p.z; p.vx = rnd(-0.2, 0.2); }
       else if (est === 'outono') { p.s = rnd(7, 13) * p.z; p.vy = rnd(0.6, 1.3) * p.z; p.vx = rnd(-0.3, 0.4); }
-      else { p.s = rnd(5, 9) * p.z; p.vy = rnd(0.5, 1.1) * p.z; p.vx = rnd(-0.2, 0.5); }
+      else { p.flor = Math.random() < 0.2; p.s = (p.flor ? rnd(7, 11) : rnd(5, 9)) * p.z; p.vy = rnd(0.5, 1.1) * p.z; p.vx = rnd(-0.2, 0.5); p.miolo = Math.random() < 0.75 ? '#f2c230' : '#f0a23a'; p.cf = ['#ffffff', '#ffffff', '#fff3f7', '#f8e9ff', '#fff8dc'][(Math.random() * 5) | 0]; }
     }
     return p;
   }
@@ -94,6 +94,17 @@
     ctx.globalAlpha = a; ctx.fillStyle = p.c;
     ctx.beginPath(); ctx.moveTo(0, -p.s); ctx.bezierCurveTo(p.s, -p.s * 0.6, p.s * 0.7, p.s * 0.7, 0, p.s);
     ctx.bezierCurveTo(-p.s * 0.7, p.s * 0.7, -p.s, -p.s * 0.6, 0, -p.s); ctx.fill();
+    ctx.restore();
+  }
+  function margarida(p, a) {         // florzinha tipo margarida
+    ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r);
+    var e = 0.55 + 0.45 * Math.abs(Math.sin(p.fase)); ctx.scale(1, e);
+    ctx.globalAlpha = a; ctx.fillStyle = p.cf || '#fff';
+    ctx.shadowColor = 'rgba(90,60,40,.3)'; ctx.shadowBlur = 2;
+    for (var k = 0; k < 10; k++) { ctx.rotate(Math.PI / 5); ctx.beginPath(); ctx.ellipse(0, -p.s * 0.55, p.s * 0.17, p.s * 0.45, 0, 0, Math.PI * 2); ctx.fill(); }
+    ctx.shadowBlur = 0; ctx.fillStyle = p.miolo || '#f2c230';
+    ctx.beginPath(); ctx.arc(0, 0, p.s * 0.26, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = 'rgba(160,100,20,.35)'; ctx.beginPath(); ctx.arc(p.s * 0.06, p.s * 0.06, p.s * 0.13, 0, Math.PI * 2); ctx.fill();
     ctx.restore();
   }
   function floco(p, a) {
@@ -125,7 +136,7 @@
   function desenhar(p, a) {
     if (est === 'verao') luz(p.x, p.y, p.s, a);
     else if (est === 'outono') folha(p, a);
-    else if (est === 'primavera') petala(p, a);
+    else if (est === 'primavera') { if (p.flor) margarida(p, a); else petala(p, a); }
     else floco(p, a);
   }
 
@@ -193,7 +204,7 @@
       return true;
     }
     if (p.y < H - LH[c] - p.s * 0.3) return false;
-    REST.push({ x: p.x, y: H - LH[c] - rnd(0, p.s * 0.35), s: p.s, c: p.c, r: Math.PI / 2 + rnd(-0.55, 0.55) + (Math.random() < 0.5 ? Math.PI : 0), fase: rnd(1.2, 1.5), a: 0.95 });
+    REST.push({ x: p.x, y: H - LH[c] - rnd(0, p.s * 0.35), s: p.s, c: p.c, flor: p.flor, cf: p.cf, miolo: p.miolo, r: Math.PI / 2 + rnd(-0.55, 0.55) + (Math.random() < 0.5 ? Math.PI : 0), fase: rnd(1.2, 1.5), a: 0.95 });
     for (var k2 = -2; k2 <= 2; k2++) { var cj = c + k2; if (cj >= 0 && cj < LH.length) LH[cj] = Math.min(MAXH * 0.7, LH[cj] + p.s * 0.08 * (1 - Math.abs(k2) * 0.3)); }
     if (REST.length > MAXREST) REST[REST.length - MAXREST - 1].sumindo = 1;
     return true;
@@ -218,12 +229,12 @@
     for (var r = REST.length - 1; r >= 0; r--) {
       var q = REST[r];
       if (q.sumindo) { q.a -= 0.02 * dt; if (q.a <= 0) { REST.splice(r, 1); continue; } }
-      if (est === 'outono') folha(q, q.a); else petala(q, q.a);
+      if (est === 'outono') folha(q, q.a); else if (q.flor) margarida(q, q.a); else petala(q, q.a);
     }
     // rajada forte levanta algumas folhas/pétalas do chão
     if (Math.abs(vento) > 1.3 && REST.length && Math.random() < 0.25 * dt) {
       var ix = (Math.random() * REST.length) | 0, l = REST.splice(ix, 1)[0], p = novo(null, true);
-      p.x = l.x; p.y = l.y - 4; p.s = l.s; p.c = l.c; p.z = 1; p.vx = vento * rnd(0.8, 1.6); p.vy = -rnd(1.5, 3.5); p.temp = 1;
+      p.x = l.x; p.y = l.y - 4; p.s = l.s; p.c = l.c; p.flor = l.flor; p.cf = l.cf; p.miolo = l.miolo; p.z = 1; p.vx = vento * rnd(0.8, 1.6); p.vy = -rnd(1.5, 3.5); p.temp = 1;
       var cl = col(l.x); LH[cl] = Math.max(0, LH[cl] - l.s * 0.08);
       P.push(p);
     }
