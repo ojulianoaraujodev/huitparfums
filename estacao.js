@@ -31,7 +31,7 @@
 
   var cv = document.createElement('canvas');
   cv.setAttribute('aria-hidden', 'true');
-  cv.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40';
+  cv.style.cssText = 'position:fixed;left:0;top:0;pointer-events:none;z-index:40';
   var ctx = cv.getContext('2d');
   var W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 1.5);
   var mobile = innerWidth < 700, F = mobile ? 0.55 : 1;
@@ -279,6 +279,7 @@
     vento += (ventoAlvo - vento) * 0.02 * dt;
     ventoAlvo *= Math.pow(0.985, dt);
 
+    tam();
     ctx.clearRect(0, 0, W, H);
     if (est === 'verao') { impulso *= Math.pow(0.96, dt); sol(t + scrollY * 25, Math.max(forca, 0.34 + 0.3 * impulso)); }
     if (est === 'inverno') geada(forca);
@@ -328,8 +329,16 @@
     requestAnimationFrame(quadro);
   }
 
+  /* No celular a barra do navegador some e volta durante a rolagem e a altura visível muda.
+     O canvas acompanha a área visível em pixels exatos (sem esticar), e o que está no chão
+     desce/sobe junto, para o acúmulo ficar sempre colado na borda de baixo da tela. */
   function tam() {
-    W = innerWidth; H = innerHeight;
+    var vv = window.visualViewport, nW = Math.round(vv ? vv.width : innerWidth), nH = Math.round(vv ? vv.height : innerHeight);
+    if (nW === W && nH === H) return;
+    var dH = H ? nH - H : 0;
+    W = nW; H = nH;
+    for (var r = 0; r < REST.length; r++) REST[r].y += dH;
+    cv.style.width = W + 'px'; cv.style.height = H + 'px';
     cv.width = W * dpr; cv.height = H * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     if (CHAO) tamChao();
@@ -348,6 +357,7 @@
     } else if (comIntro) abertura();
     requestAnimationFrame(quadro);
     addEventListener('resize', tam);
+    if (window.visualViewport) visualViewport.addEventListener('resize', tam);
     addEventListener('scroll', function () { impulso = Math.min(1, impulso + 0.08); }, { passive: true });
     addEventListener('pointermove', function (e) { mx = e.clientX; my = e.clientY; }, { passive: true });
     addEventListener('pointerdown', function (e) { mx = e.clientX; my = e.clientY; }, { passive: true });
