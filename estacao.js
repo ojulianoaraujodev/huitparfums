@@ -71,14 +71,34 @@
     } else {
       p.y = inicio ? rnd(-H, H) : rnd(-60, -10);
       if (est === 'inverno') { p.cristal = Math.random() < 0.22; p.s = (p.cristal ? rnd(6, 11) : rnd(2.2, 4.8)) * p.z; p.vy = rnd(0.4, 1) * p.z; p.vx = rnd(-0.2, 0.2); }
-      else if (est === 'outono') { p.s = rnd(7, 13) * p.z; p.vy = rnd(0.6, 1.3) * p.z; p.vx = rnd(-0.3, 0.4); }
+      else if (est === 'outono') { p.bordo = Math.random() < 0.5; if (p.bordo) p.c = ['#c0392b', '#d35400', '#e67e22', '#b03a2e', '#e0a030', '#a93226'][(Math.random() * 6) | 0]; p.s = (p.bordo ? rnd(8, 14) : rnd(7, 13)) * p.z; p.vy = rnd(0.6, 1.3) * p.z; p.vx = rnd(-0.3, 0.4); }
       else { p.flor = Math.random() < 0.2; p.s = (p.flor ? rnd(7, 11) : rnd(5, 9)) * p.z; p.vy = rnd(0.5, 1.1) * p.z; p.vx = rnd(-0.2, 0.5); p.miolo = Math.random() < 0.75 ? '#f2c230' : '#f0a23a'; p.cf = ['#ffffff', '#ffffff', '#fff3f7', '#f8e9ff', '#fff8dc'][(Math.random() * 5) | 0]; }
     }
     return p;
   }
 
   /* ---------- desenhos ---------- */
+  /* folha de bordo (maple), como a da bandeira do Canadá */
+  var BORDO = (function () {
+    var d = [[0, -1], [0.13, -0.7], [0.3, -0.79], [0.25, -0.38], [0.52, -0.62], [0.58, -0.47], [0.85, -0.53], [0.74, -0.29], [0.93, -0.2], [0.53, 0.1], [0.61, 0.29], [0.08, 0.21], [0.045, 0.24], [0.045, 0.78]];
+    var pts = d.concat(d.slice().reverse().map(function (q) { return [-q[0], q[1]]; }));
+    return pts;
+  })();
+  function bordo(p, a) {
+    ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r);
+    ctx.scale(0.55 + 0.45 * Math.abs(Math.sin(p.fase)), 1);
+    ctx.globalAlpha = a; ctx.fillStyle = p.c;
+    ctx.beginPath();
+    for (var i = 0; i < BORDO.length; i++) { var q = BORDO[i]; if (i) ctx.lineTo(q[0] * p.s, q[1] * p.s); else ctx.moveTo(q[0] * p.s, q[1] * p.s); }
+    ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = 'rgba(80,25,10,.35)'; ctx.lineWidth = 0.7; ctx.beginPath();
+    ctx.moveTo(0, p.s * 0.7); ctx.lineTo(0, -p.s * 0.85);
+    ctx.moveTo(0, p.s * 0.05); ctx.lineTo(p.s * 0.65, -p.s * 0.45); ctx.moveTo(0, p.s * 0.05); ctx.lineTo(-p.s * 0.65, -p.s * 0.45);
+    ctx.moveTo(0, p.s * 0.12); ctx.lineTo(p.s * 0.48, p.s * 0.18); ctx.moveTo(0, p.s * 0.12); ctx.lineTo(-p.s * 0.48, p.s * 0.18);
+    ctx.stroke(); ctx.restore();
+  }
   function folha(p, a) {
+    if (p.bordo) return bordo(p, a);
     ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r);
     ctx.scale(1, 0.55 + 0.45 * Math.abs(Math.sin(p.fase)));
     ctx.globalAlpha = a; ctx.fillStyle = p.c;
@@ -204,7 +224,7 @@
       return true;
     }
     if (p.y < H - LH[c] - p.s * 0.3) return false;
-    REST.push({ x: p.x, y: H - LH[c] - rnd(0, p.s * 0.35), s: p.s, c: p.c, flor: p.flor, cf: p.cf, miolo: p.miolo, r: Math.PI / 2 + rnd(-0.55, 0.55) + (Math.random() < 0.5 ? Math.PI : 0), fase: rnd(1.2, 1.5), a: 0.95 });
+    REST.push({ x: p.x, y: H - LH[c] - rnd(0, p.s * 0.35), s: p.s, c: p.c, bordo: p.bordo, flor: p.flor, cf: p.cf, miolo: p.miolo, r: Math.PI / 2 + rnd(-0.55, 0.55) + (Math.random() < 0.5 ? Math.PI : 0), fase: rnd(1.2, 1.5), a: 0.95 });
     for (var k2 = -2; k2 <= 2; k2++) { var cj = c + k2; if (cj >= 0 && cj < LH.length) LH[cj] = Math.min(MAXH * 0.7, LH[cj] + p.s * 0.08 * (1 - Math.abs(k2) * 0.3)); }
     if (REST.length > MAXREST) REST[REST.length - MAXREST - 1].sumindo = 1;
     return true;
@@ -234,7 +254,7 @@
     // rajada forte levanta algumas folhas/pétalas do chão
     if (Math.abs(vento) > 1.3 && REST.length && Math.random() < 0.25 * dt) {
       var ix = (Math.random() * REST.length) | 0, l = REST.splice(ix, 1)[0], p = novo(null, true);
-      p.x = l.x; p.y = l.y - 4; p.s = l.s; p.c = l.c; p.flor = l.flor; p.cf = l.cf; p.miolo = l.miolo; p.z = 1; p.vx = vento * rnd(0.8, 1.6); p.vy = -rnd(1.5, 3.5); p.temp = 1;
+      p.x = l.x; p.y = l.y - 4; p.s = l.s; p.c = l.c; p.bordo = l.bordo; p.flor = l.flor; p.cf = l.cf; p.miolo = l.miolo; p.z = 1; p.vx = vento * rnd(0.8, 1.6); p.vy = -rnd(1.5, 3.5); p.temp = 1;
       var cl = col(l.x); LH[cl] = Math.max(0, LH[cl] - l.s * 0.08);
       P.push(p);
     }
