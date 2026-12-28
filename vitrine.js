@@ -99,7 +99,7 @@
     requestAnimationFrame(function(){requestAnimationFrame(function(){nu.forEach(function(e,k){setTimeout(function(){e.classList.remove('hide');},120+k*60);});});});
     var c=$('.vt-copy'),s=$('.vt-side');c.classList.add('swap');s.classList.add('swap');
     setTimeout(function(){
-      $('.vt-name').textContent=p.nome;$('.vt-orig').textContent='Fragrância original de '+p.br+' · '+(p.g==='f'?'Feminino':'Masculino')+' · Eau de Parfum 50ml';
+      $('.vt-name').textContent=p.nome;$('.vt-orig').textContent='Inspirado em '+p.nome+', de '+p.br+' · '+(p.g==='f'?'Feminino':'Masculino')+' · Eau de Parfum 50ml';
       $('.vt-desc').textContent=p.d.d||'';
       var pr=(typeof priceOf==='function')?priceOf(p.k):PRICE;
       $('.vt-price').innerHTML='<s>'+brl(ORIGINAL)+'</s><b>'+brl(pr)+'</b><small>no Pix pelo WhatsApp</small>';

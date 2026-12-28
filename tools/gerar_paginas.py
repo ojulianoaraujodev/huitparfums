@@ -289,7 +289,7 @@ for p in prods:
             '<div class="pinfo">'
             '<p class="kick">Huit Parfums · Inspirado em</p>'
             '<h1>Perfume Inspirado em %s</h1>'
-            '<p class="orig">Fragrância original de %s · %s · Eau de Parfum 50ml</p>'
+            '<p class="orig">Inspirado em %s, de %s · %s · Eau de Parfum 50ml</p>'
             '<div class="pprice" id="pPrice"></div>'
             '<p class="desc">%s</p>'
             '<h2 class="mh">Pirâmide olfativa</h2>'
@@ -304,7 +304,7 @@ for p in prods:
             '</main>' + LEGAL +
             '<script>window.HUIT={key:%s,nome:%s,marca:%s,genero:%s,desc:%s,img:%s,url:%s};</script>'
             '<script src="/dados.js"></script><script src="/kit.js"></script><script src="/perfume.js"></script><script src="/estacao.js" defer></script>'
-            ) % (img_of(p), esc(p["nome"]), esc(p["brand"]), esc(p["nome"]), esc(p["brand"]), gen,
+            ) % (img_of(p), esc(p["nome"]), esc(p["brand"]), esc(p["nome"]), esc(p["nome"]), esc(p["brand"]), gen,
                  esc(p["d"] or ""), esc(p["t"] or "—"), esc(p["c"] or "—"), esc(p["b"] or "—"),
                  "".join('<div class="fact"><span>%s</span><strong>%s</strong></div>' % (a, esc(b)) for a, b in facts),
                  __import__("urllib.parse").parse.quote("Olá! Quero o perfume Huit Parfums inspirado em %s (R$ 85,00 no Pix). Pode me ajudar com o pedido?" % p["key"]),

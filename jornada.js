@@ -168,7 +168,7 @@
     mount();
     var j=build(p);S={p:p,j:j,t:0,run:false,started:false,speed:4,phI:-1,last:0,nowH:null};
     [].forEach.call($('sp').children,function(x){x.setAttribute('aria-pressed',x.dataset.s==='4');});
-    $('nome').textContent=p.nome;$('orig').textContent='Fragrância original de '+(p.marca||'')+' · Eau de Parfum 50ml';
+    $('nome').textContent=p.nome;$('orig').textContent='Inspirado em '+p.nome+(p.marca?', de '+p.marca:'')+' · Eau de Parfum 50ml';
     $('img').src=p.img||'';$('img').alt='Huit Parfums inspirado em '+p.nome;
     var n=j.notes.length;
     $('notes').innerHTML=j.notes.map(function(x,i){var a=-Math.PI/2+(i+.5)*2*Math.PI/n,r=n>10?41:39;
