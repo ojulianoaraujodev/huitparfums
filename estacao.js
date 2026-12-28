@@ -41,7 +41,7 @@
     verao: ['#fff1c9', '#f6dfa6', '#e8c27a', '#ffd98a']
   };
   var cores = CORES[est];
-  var QTD = Math.round({ outono: 20, primavera: 24, inverno: 70, verao: 38 }[est] * F);
+  var QTD = Math.round({ outono: 20, primavera: 24, inverno: 100, verao: 38 }[est] * F);
 
   function rnd(a, b) { return a + Math.random() * (b - a); }
   function cor() { return cores[(Math.random() * cores.length) | 0]; }
@@ -68,7 +68,7 @@
       p.s = rnd(1.6, 3.6) * p.z; p.vy = -rnd(0.12, 0.4) * p.z; p.vx = rnd(-0.12, 0.12);
     } else {
       p.y = inicio ? rnd(-H, H) : rnd(-60, -10);
-      if (est === 'inverno') { p.cristal = Math.random() < 0.22; p.s = (p.cristal ? rnd(5, 9) : rnd(1.8, 4)) * p.z; p.vy = rnd(0.4, 1) * p.z; p.vx = rnd(-0.2, 0.2); }
+      if (est === 'inverno') { p.cristal = Math.random() < 0.22; p.s = (p.cristal ? rnd(6, 11) : rnd(2.2, 4.8)) * p.z; p.vy = rnd(0.4, 1) * p.z; p.vx = rnd(-0.2, 0.2); }
       else if (est === 'outono') { p.s = rnd(7, 13) * p.z; p.vy = rnd(0.6, 1.3) * p.z; p.vx = rnd(-0.3, 0.4); }
       else { p.s = rnd(5, 9) * p.z; p.vy = rnd(0.5, 1.1) * p.z; p.vx = rnd(-0.2, 0.5); }
     }
@@ -131,26 +131,26 @@
   function sol(t, forca) {
     var sx = W * 0.88, sy = -H * 0.04, R = Math.max(W, H) * (0.55 + 0.35 * forca);
     var g = ctx.createRadialGradient(sx, sy, 0, sx, sy, R);
-    g.addColorStop(0, 'rgba(255,236,180,' + (0.55 * forca + 0.12) + ')');
-    g.addColorStop(0.35, 'rgba(246,206,120,' + (0.22 * forca + 0.04) + ')');
+    g.addColorStop(0, 'rgba(255,238,185,' + (0.8 * forca + 0.12) + ')');
+    g.addColorStop(0.35, 'rgba(246,206,120,' + (0.35 * forca + 0.04) + ')');
     g.addColorStop(1, 'rgba(232,194,122,0)');
     ctx.globalAlpha = 1; ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
     ctx.save(); ctx.translate(sx, sy); ctx.rotate(t * 0.00004 + 0.4);
-    var n = 14, L = R * 1.15;
+    var n = 18, L = R * (1.15 + 0.35 * forca), lg = 0.07 + 0.05 * forca;
     for (var i = 0; i < n; i++) {
       ctx.rotate(Math.PI * 2 / n);
-      var a = (0.05 + 0.13 * forca) * (0.6 + 0.4 * Math.sin(t * 0.0008 + i * 1.7));
+      var a = (0.05 + 0.42 * forca) * (0.6 + 0.4 * Math.sin(t * 0.0008 + i * 1.7));
       var gr = ctx.createLinearGradient(0, 0, 0, L);
       gr.addColorStop(0, 'rgba(255,232,170,' + a + ')'); gr.addColorStop(1, 'rgba(255,232,170,0)');
       ctx.fillStyle = gr; ctx.beginPath(); ctx.moveTo(0, 0);
-      ctx.lineTo(-L * 0.07, L); ctx.lineTo(L * 0.07, L); ctx.closePath(); ctx.fill();
+      ctx.lineTo(-L * lg, L); ctx.lineTo(L * lg, L); ctx.closePath(); ctx.fill();
     }
     ctx.restore();
   }
   function geada(forca) {
-    var R = Math.max(W, H) * 0.75;
+    var R = Math.max(W, H) * (0.75 - 0.12 * forca);
     var g = ctx.createRadialGradient(W / 2, H / 2, R * 0.45, W / 2, H / 2, R);
-    g.addColorStop(0, 'rgba(225,236,248,0)'); g.addColorStop(1, 'rgba(225,236,248,' + (0.55 * forca + 0.1) + ')');
+    g.addColorStop(0, 'rgba(225,236,248,0)'); g.addColorStop(1, 'rgba(232,241,250,' + (0.85 * forca + 0.14) + ')');
     ctx.globalAlpha = 1; ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
   }
 
@@ -168,7 +168,7 @@
       for (i = 0; i < n * 0.6; i++) { p = novo(null, true); p.x = rnd(-W * 0.9, -20); p.y = rnd(-H * 0.1, H * 0.9); p.vx = rnd(7, 13); p.vy = rnd(-0.5, 1.5); p.vr = rnd(-0.12, 0.12); p.extra = 1; X.push(p); }
       ventoAlvo = 3.2;
     } else if (est === 'inverno') {
-      for (i = 0; i < n * 1.2; i++) { p = novo(null, true); p.x = rnd(-W * 0.6, W); p.y = rnd(-H, 0); p.vx = rnd(3, 6); p.vy = rnd(4, 8); p.extra = 1; X.push(p); }
+      for (i = 0; i < n * 3.2; i++) { p = novo(null, true); p.x = rnd(-W * 0.8, W); p.y = rnd(-H * 1.4, 0); p.s *= rnd(1.1, 1.8); p.vx = rnd(3.5, 7.5); p.vy = rnd(5, 10); p.extra = 1; X.push(p); }
     } else {
       var cx = W * 0.08, cy = H * 1.02;
       for (i = 0; i < n * 0.7; i++) { p = novo(null, true); var a2 = rnd(-Math.PI * 0.5, -Math.PI * 0.12), v2 = rnd(5, 14); p.x = cx; p.y = cy; p.vx = Math.cos(a2) * v2; p.vy = Math.sin(a2) * v2; p.vr = rnd(-0.15, 0.15); p.extra = 1; p.gira = rnd(0.02, 0.05); X.push(p); }
@@ -183,7 +183,7 @@
     if (!T0) T0 = t;
     var dt = Math.min((t - ult) / 16.7 || 1, 3); ult = t;
     var k = comIntro ? Math.min((t - T0) / DUR, 1) : 1;           // 0 → 1 durante a abertura
-    var forca = comIntro ? Math.max(0, 1 - k) * Math.min(1, (t - T0) / 500) : 0;  // pico da abertura
+    var forca = comIntro ? Math.pow(Math.max(0, 1 - k), 0.6) * Math.min(1, (t - T0) / 500) : 0;  // pico da abertura
     var amb = comIntro ? Math.min(1, 0.25 + k) : 1;                // ambiente entra aos poucos
 
     // rajadas de vento de tempos em tempos (outono e primavera)
